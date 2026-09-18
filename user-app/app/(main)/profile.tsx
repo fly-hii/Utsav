@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, ActivityIndicator, Modal, Image, KeyboardAvoidingView, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -131,7 +130,7 @@ export default function UserProfileScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -157,41 +156,41 @@ export default function UserProfileScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: 20, paddingTop: 10 },
+          { paddingBottom: 80, paddingTop: 10 },
         ]}
       >
 
 
         {loading ? (
-          <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 30 }} />
+          <ActivityIndicator color={colors.primary} style={{ marginVertical: 30 }} />
         ) : (
           <>
             {/* Profile Info Card */}
-            <BlurView intensity={isDark ? 25 : 40} tint={isDark ? "dark" : "light"} style={[styles.profileCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+            <View style={[styles.profileCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
               <TouchableOpacity style={[styles.editProfileBtn, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]} onPress={openEditModal} activeOpacity={0.8}>
                 <Ionicons name="pencil" size={16} color={colors.textPrimary} />
               </TouchableOpacity>
               <View style={styles.avatarRow}>
-                <View style={[styles.avatar, { backgroundColor: `${colors.gold}33`, borderColor: `${colors.gold}66` }]}>
+                <View style={[styles.avatar, { backgroundColor: `${colors.accent}33`, borderColor: `${colors.accent}66` }]}>
                   {user?.avatarUrl ? (
                     <Image source={{ uri: user.avatarUrl }} style={{ width: 70, height: 70, borderRadius: 35 }} />
                   ) : (
-                    <Text style={[styles.avatarText, { color: colors.gold }]}>{(user?.name || 'U')[0].toUpperCase()}</Text>
+                    <Text style={[styles.avatarText, { color: colors.accent }]}>{(user?.name || 'U')[0].toUpperCase()}</Text>
                   )}
                 </View>
                 <View style={{ flex: 1 }}>
-                  <Text style={[styles.userName, { color: colors.gold }]}>{user?.name || 'Villager Account'}</Text>
-                  <Text style={[styles.userPhone, { color: colors.textPrimary }]}>📞 {user?.phone || 'Not set'}</Text>
-                  {user?.email && <Text style={[styles.userEmail, { color: colors.textSecondary }]}>✉️ {user.email}</Text>}
+                  <Text style={[styles.userName, { color: colors.accent }]} numberOfLines={1}>{user?.name || 'Villager Account'}</Text>
+                  <Text style={[styles.userPhone, { color: colors.textPrimary }]} numberOfLines={1}>📞 {user?.phone || 'Not set'}</Text>
+                  {user?.email && <Text style={[styles.userEmail, { color: colors.textSecondary }]} numberOfLines={1}>✉️ {user.email}</Text>}
                 </View>
                 <View style={[styles.roleBadge, { backgroundColor: `${colors.success}33`, borderColor: `${colors.success}66` }]}>
                   <Text style={[styles.roleText, { color: colors.success }]}>{user?.role || 'USER'}</Text>
                 </View>
               </View>
-            </BlurView>
+            </View>
 
             {/* Theme Settings Card */}
-            <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.sectionCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+            <View style={[styles.sectionCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
               <View style={[styles.sectionTitleRow, { borderBottomColor: colors.glassBorder }]}>
                 <Ionicons name="color-palette" size={18} color={colors.textPrimary} />
                 <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>App Theme</Text>
@@ -199,27 +198,27 @@ export default function UserProfileScreen() {
               
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <TouchableOpacity 
-                  style={[styles.themeOption, theme === 'dark' && [styles.themeOptionActive, { borderColor: colors.primaryOrange, backgroundColor: `${colors.primaryOrange}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
+                  style={[styles.themeOption, theme === 'dark' && [styles.themeOptionActive, { borderColor: colors.primary, backgroundColor: `${colors.primary}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
                   onPress={() => setTheme('dark')}
                   activeOpacity={0.8}
                 >
-                  <Ionicons name="moon" size={24} color={theme === 'dark' ? colors.primaryOrange : colors.textSecondary} />
-                  <Text style={[styles.themeOptionText, theme === 'dark' ? { color: colors.primaryOrange } : { color: colors.textSecondary }]}>Dark Mode</Text>
+                  <Ionicons name="moon" size={24} color={theme === 'dark' ? colors.primary : colors.textSecondary} />
+                  <Text style={[styles.themeOptionText, theme === 'dark' ? { color: colors.primary } : { color: colors.textSecondary }]}>Dark Mode</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity 
-                  style={[styles.themeOption, theme === 'light' && [styles.themeOptionActive, { borderColor: colors.primaryOrange, backgroundColor: `${colors.primaryOrange}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
+                  style={[styles.themeOption, theme === 'light' && [styles.themeOptionActive, { borderColor: colors.primary, backgroundColor: `${colors.primary}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
                   onPress={() => setTheme('light')}
                   activeOpacity={0.8}
                 >
-                  <Ionicons name="sunny" size={24} color={theme === 'light' ? colors.primaryOrange : colors.textSecondary} />
-                  <Text style={[styles.themeOptionText, theme === 'light' ? { color: colors.primaryOrange } : { color: colors.textSecondary }]}>Light Mode</Text>
+                  <Ionicons name="sunny" size={24} color={theme === 'light' ? colors.primary : colors.textSecondary} />
+                  <Text style={[styles.themeOptionText, theme === 'light' ? { color: colors.primary } : { color: colors.textSecondary }]}>Light Mode</Text>
                 </TouchableOpacity>
               </View>
-            </BlurView>
+            </View>
 
             {/* Change Password Card */}
-            <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.sectionCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+            <View style={[styles.sectionCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
               <View style={[styles.sectionTitleRow, { borderBottomColor: colors.glassBorder }]}>
                 <Ionicons name="lock-closed" size={18} color={colors.textPrimary} />
                 <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Change Account Password</Text>
@@ -262,7 +261,7 @@ export default function UserProfileScreen() {
               </View>
 
               <TouchableOpacity style={styles.submitBtn} onPress={handleChangePassword} disabled={updatingPw} activeOpacity={0.85}>
-                <LinearGradient colors={GRADIENTS.gold} style={styles.submitGradient}>
+                <LinearGradient colors={GRADIENTS.accent} style={styles.submitGradient}>
                   {updatingPw ? (
                     <ActivityIndicator color="#FFF" />
                   ) : (
@@ -273,7 +272,7 @@ export default function UserProfileScreen() {
                   )}
                 </LinearGradient>
               </TouchableOpacity>
-            </BlurView>
+            </View>
 
             {/* Logout Action Button */}
             <TouchableOpacity style={[styles.logoutBtn, { backgroundColor: colors.glassCard, borderColor: `${colors.error}4D` }]} onPress={handleLogout} activeOpacity={0.8}>
@@ -288,7 +287,7 @@ export default function UserProfileScreen() {
       {/* Edit Profile Modal */}
       <Modal visible={editModalVisible} transparent animationType="slide">
         <View style={styles.modalOverlay}>
-          <BlurView intensity={isDark ? 40 : 80} tint={isDark ? "dark" : "light"} style={[styles.modalContainer, { backgroundColor: colors.background, borderColor: colors.glassBorder }]}>
+          <View style={[styles.modalContainer, { backgroundColor: colors.background, borderColor: colors.glassBorder }]}>
             <View style={styles.modalHeader}>
               <Text style={[styles.modalTitle, { color: colors.textPrimary }]}>Edit Profile</Text>
               <TouchableOpacity onPress={() => setEditModalVisible(false)} style={[styles.modalCloseBtn, { backgroundColor: colors.glassCard }]}>
@@ -306,7 +305,7 @@ export default function UserProfileScreen() {
                   <Ionicons name="camera" size={32} color={colors.textPrimary} />
                 </View>
               )}
-              <View style={[styles.editAvatarBadge, { backgroundColor: colors.primaryOrange, borderColor: colors.background }]}>
+              <View style={[styles.editAvatarBadge, { backgroundColor: colors.primary, borderColor: colors.background }]}>
                 <Ionicons name="pencil" size={12} color="#FFF" />
               </View>
             </TouchableOpacity>
@@ -323,7 +322,7 @@ export default function UserProfileScreen() {
             </View>
 
             <TouchableOpacity style={styles.submitBtn} onPress={handleUpdateProfile} disabled={updatingProfile} activeOpacity={0.85}>
-              <LinearGradient colors={GRADIENTS.festival} style={styles.submitGradient}>
+              <LinearGradient colors={GRADIENTS.primary} style={styles.submitGradient}>
                 {updatingProfile ? (
                   <ActivityIndicator color="#FFF" />
                 ) : (
@@ -331,7 +330,7 @@ export default function UserProfileScreen() {
                 )}
               </LinearGradient>
             </TouchableOpacity>
-          </BlurView>
+          </View>
         </View>
       </Modal>
     </LinearGradient>
@@ -343,22 +342,22 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
   backBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', borderWidth: 1 },
-  title: { fontSize: 20, fontWeight: '800' },
+  title: { fontSize: 20, fontWeight: '600' },
   subtitle: { fontSize: 12, marginTop: 4 },
 
   profileCard: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 24, alignItems: 'center' },
   avatarRow: { flexDirection: 'row', alignItems: 'center', gap: 14, width: '100%' },
   avatar: { width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(251, 191, 36, 0.2)', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(251, 191, 36, 0.4)' },
-  avatarText: { fontSize: 24, fontWeight: '800' },
-  userName: { fontSize: 18, fontWeight: '800', marginBottom: 4 },
+  avatarText: { fontSize: 24, fontWeight: '600' },
+  userName: { fontSize: 18, fontWeight: '600', marginBottom: 4 },
   userPhone: { fontSize: 13, fontWeight: '700', marginBottom: 2 },
   userEmail: { fontSize: 12 },
   roleBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8, borderWidth: 1 },
-  roleText: { fontSize: 10, fontWeight: '800', letterSpacing: 1 },
+  roleText: { fontSize: 10, fontWeight: '600', letterSpacing: 1 },
 
   sectionCard: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 24 },
   sectionTitleRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 16, borderBottomWidth: 1, paddingBottom: 12 },
-  sectionTitle: { fontSize: 15, fontWeight: '800', marginLeft: 8 },
+  sectionTitle: { fontSize: 15, fontWeight: '600', marginLeft: 8 },
 
   group: { marginBottom: 16 },
   label: { fontSize: 12, fontWeight: '700', marginBottom: 8 },
@@ -366,7 +365,7 @@ const styles = StyleSheet.create({
 
   submitBtn: { marginTop: 8, borderRadius: 14, overflow: 'hidden' },
   submitGradient: { paddingVertical: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  submitText: { fontWeight: '800', fontSize: 15 },
+  submitText: { fontWeight: '600', fontSize: 15 },
   logoutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderRadius: 12, borderWidth: 1 },
   logoutText: { fontSize: 14, fontWeight: '700' },
 
@@ -380,10 +379,10 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'flex-end' },
   modalContainer: { borderTopLeftRadius: 30, borderTopRightRadius: 30, padding: 24, paddingBottom: 40, borderWidth: 1 },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 },
-  modalTitle: { fontSize: 22, fontWeight: '900' },
+  modalTitle: { fontSize: 22, fontWeight: '700' },
   modalCloseBtn: { width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center' },
   editAvatarBtn: { alignSelf: 'center', marginBottom: 24, position: 'relative' },
-  editAvatarImage: { width: 100, height: 100, borderRadius: 50, borderWidth: 3, borderColor: '#F59E0B' },
+  editAvatarImage: { width: 100, height: 100, borderRadius: 50, borderWidth: 3 },
   editAvatarPlaceholder: { width: 100, height: 100, borderRadius: 50, borderWidth: 3, justifyContent: 'center', alignItems: 'center' },
   editAvatarBadge: { position: 'absolute', bottom: 0, right: 0, width: 28, height: 28, borderRadius: 14, justifyContent: 'center', alignItems: 'center', borderWidth: 2 },
 });

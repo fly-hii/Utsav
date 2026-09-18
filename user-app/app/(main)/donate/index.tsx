@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, ActivityIndicator, Image, Linking, KeyboardAvoidingView, Platform } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,6 +15,7 @@ export default function UserDonateScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const initialCommId = typeof params?.committeeId === 'string' ? params.committeeId : null;
+  const scrollViewRef = useRef<ScrollView>(null);
 
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useAppTheme();
@@ -31,8 +31,22 @@ export default function UserDonateScreen() {
   const [committees, setCommittees] = useState<any[]>([]);
   const [selectedCommitteeId, setSelectedCommitteeId] = useState<string | null>(initialCommId);
   const [searchQuery, setSearchQuery] = useState('');
+  const [page, setPage] = useState(1);
   const [isLocating, setIsLocating] = useState(false);
   const [isFetchingComm, setIsFetchingComm] = useState(false);
+  const [userLoc, setUserLoc] = useState<{ lat: number; lng: number } | null>(null);
+
+  const getDistanceKm = (lat1: number, lon1: number, lat2: number, lon2: number) => {
+    const R = 6371; 
+    const dLat = (lat2 - lat1) * Math.PI / 180;  
+    const dLon = (lon2 - lon1) * Math.PI / 180; 
+    const a = 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+      Math.sin(dLon/2) * Math.sin(dLon/2); 
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+    return R * c;
+  };
 
   const [myReceipts, setMyReceipts] = useState<any[]>([]);
   const [loadingReceipts, setLoadingReceipts] = useState(true);
@@ -87,7 +101,18 @@ export default function UserDonateScreen() {
   }, [step]);
 
   useEffect(() => {
+    (async () => {
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status === 'granted') {
+        const loc = await Location.getCurrentPositionAsync({});
+        setUserLoc({ lat: loc.coords.latitude, lng: loc.coords.longitude });
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
     if (step === 1) {
+      setPage(1);
       const delay = setTimeout(() => {
         fetchCommittees(searchQuery);
       }, 500);
@@ -95,22 +120,33 @@ export default function UserDonateScreen() {
     }
   }, [searchQuery]);
 
+  const sortedCommittees = useMemo(() => {
+    if (!userLoc) return committees;
+    return [...committees].sort((a, b) => {
+      if (!a.latitude || !a.longitude) return 1;
+      if (!b.latitude || !b.longitude) return -1;
+      const distA = getDistanceKm(userLoc.lat, userLoc.lng, parseFloat(a.latitude), parseFloat(a.longitude));
+      const distB = getDistanceKm(userLoc.lat, userLoc.lng, parseFloat(b.latitude), parseFloat(b.longitude));
+      return distA - distB;
+    });
+  }, [committees, userLoc]);
+
   const handleGetNearby = async () => {
     try {
       setIsLocating(true);
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
-        Alert.alert('Permission Denied', 'Please grant location permissions to find nearby committees.');
+        fetchCommittees();
         setIsLocating(false);
         return;
       }
 
       const location = await Location.getCurrentPositionAsync({});
-      const commRes: any = await CommitteeService.getNearby(location.coords.latitude, location.coords.longitude, 50).catch(() => []);
+      const commRes: any = await CommitteeService.getNearby(location.coords.latitude, location.coords.longitude, 5).catch(() => []);
       const commList = Array.isArray(commRes) ? commRes : (Array.isArray(commRes?.data) ? commRes.data : []);
       setCommittees(commList);
     } catch (err) {
-      Alert.alert('Error', 'Failed to get location or fetch nearby committees.');
+      fetchCommittees();
     } finally {
       setIsLocating(false);
     }
@@ -204,7 +240,7 @@ export default function UserDonateScreen() {
   const selectedComm = committees.find(c => c.id === selectedCommitteeId);
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Navigation Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -218,7 +254,14 @@ export default function UserDonateScreen() {
             <Text style={[styles.title, { color: colors.textPrimary }]}>Festival Annadanam 🪔</Text>
             <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Your contribution helps conduct the festival grandly</Text>
           </View>
-          <View style={{ justifyContent: 'center', marginLeft: 10 }}>
+          <View style={{ justifyContent: 'center', marginLeft: 10, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <TouchableOpacity 
+              onPress={() => scrollViewRef.current?.scrollToEnd({ animated: true })} 
+              style={{ backgroundColor: `${colors.primary}26`, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: `${colors.primary}4D` }}
+              activeOpacity={0.8}
+            >
+              <Text style={{ fontSize: 12, fontWeight: '700', color: colors.primary }}>Receipts</Text>
+            </TouchableOpacity>
             <Image source={require('../../../assets/icon.png')} style={{ width: 40, height: 40, borderRadius: 10, resizeMode: 'cover' }} />
           </View>
         </View>
@@ -230,6 +273,7 @@ export default function UserDonateScreen() {
         keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 20}
       >
       <ScrollView
+        ref={scrollViewRef}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[
           styles.scrollContent,
@@ -240,7 +284,7 @@ export default function UserDonateScreen() {
 
         {step === 1 && (
           <View>
-            <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { marginBottom: 16, backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+            <View style={[styles.glassCard, { marginBottom: 16, backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
               <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Select a Committee</Text>
 
               <View style={styles.searchRow}>
@@ -254,18 +298,22 @@ export default function UserDonateScreen() {
                     style={[styles.searchInput, { color: colors.textPrimary }]}
                   />
                 </View>
-                <TouchableOpacity style={[styles.locationBtn, { backgroundColor: `${colors.primaryOrange}26`, borderColor: `${colors.primaryOrange}4D` }]} onPress={handleGetNearby} disabled={isLocating}>
-                  {isLocating ? <ActivityIndicator size="small" color={colors.primaryOrange} /> : <Ionicons name="location" size={22} color={colors.primaryOrange} />}
+                <TouchableOpacity style={[styles.locationBtn, { backgroundColor: `${colors.primary}26`, borderColor: `${colors.primary}4D` }]} onPress={handleGetNearby} disabled={isLocating}>
+                  {isLocating ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="location" size={22} color={colors.primary} />}
                 </TouchableOpacity>
               </View>
 
               {isFetchingComm ? (
-                <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 20 }} />
-              ) : committees.length === 0 ? (
+                <ActivityIndicator color={colors.primary} style={{ marginVertical: 20 }} />
+              ) : sortedCommittees.length === 0 ? (
                 <Text style={[styles.emptyText, { color: colors.textSecondary }]}>No committees found.</Text>
               ) : (
                 <View style={{ gap: 12 }}>
-                  {committees.map((c) => (
+                  {sortedCommittees.slice(0, page * 10).map((c) => {
+                    const distance = userLoc && c.latitude && c.longitude
+                      ? getDistanceKm(userLoc.lat, userLoc.lng, parseFloat(c.latitude), parseFloat(c.longitude)).toFixed(1)
+                      : null;
+                    return (
                     <TouchableOpacity
                       key={c.id}
                       style={[styles.committeeCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}
@@ -276,22 +324,39 @@ export default function UserDonateScreen() {
                       activeOpacity={0.8}
                     >
                       <View style={{ flex: 1 }}>
-                        <Text style={[styles.committeeName, { color: colors.textPrimary }]}>🛕 {c.name}</Text>
-                        <Text style={[styles.committeeLocation, { color: colors.textSecondary }]}>{c.village} • {c.district}</Text>
+                        <Text style={[styles.committeeName, { color: colors.textPrimary }]} numberOfLines={1}>🛕 {c.name}</Text>
+                        <Text style={[styles.committeeLocation, { color: colors.textSecondary }]} numberOfLines={1}>{c.village} • {c.district}</Text>
                       </View>
-                      <View style={[styles.donateBtnSmall, { backgroundColor: colors.primaryOrange }]}>
-                        <Text style={[styles.donateBtnSmallText, { color: colors.textPrimary }]}>Donate</Text>
+                      <View style={{ alignItems: 'flex-end', justifyContent: 'center' }}>
+                        {distance && (
+                          <View style={{ backgroundColor: `${colors.accent}33`, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, marginBottom: 6 }}>
+                            <Text style={{ fontSize: 10, fontWeight: '700', color: colors.accent }}>{distance} km</Text>
+                          </View>
+                        )}
+                        <View style={[styles.donateBtnSmall, { backgroundColor: colors.primary }]}>
+                          <Text style={[styles.donateBtnSmallText, { color: colors.textPrimary }]}>Donate</Text>
+                        </View>
                       </View>
                     </TouchableOpacity>
-                  ))}
+                  )})}
+                  
+                  {sortedCommittees.length > page * 10 && (
+                    <TouchableOpacity 
+                      style={{ padding: 14, alignItems: 'center', backgroundColor: colors.glassCard, borderColor: colors.glassBorder, borderWidth: 1, borderRadius: 14, marginTop: 8 }}
+                      onPress={() => setPage(p => p + 1)}
+                      activeOpacity={0.8}
+                    >
+                      <Text style={{ color: colors.primary, fontWeight: '600' }}>Load More</Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               )}
-            </BlurView>
+            </View>
           </View>
         )}
 
         {step === 2 && selectedComm && (
-          <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+          <View style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
 
             {/* Payment Verification Note */}
             <View style={[styles.verificationNoteCard, { backgroundColor: `${colors.warning}26`, borderColor: `${colors.warning}66` }]}>
@@ -306,7 +371,7 @@ export default function UserDonateScreen() {
 
             <View style={[styles.selectedCommHeader, { borderBottomColor: colors.glassBorder }]}>
               <Text style={[styles.label, { color: colors.textSecondary }]}>Selected Committee</Text>
-              <Text style={[styles.presetTextActive, { color: colors.primaryOrange }]}>🛕 {selectedComm.name} ({selectedComm.village})</Text>
+              <Text style={[styles.presetTextActive, { color: colors.primary }]} numberOfLines={1}>🛕 {selectedComm.name} ({selectedComm.village})</Text>
             </View>
 
             <View style={styles.group}>
@@ -316,9 +381,9 @@ export default function UserDonateScreen() {
                   <TouchableOpacity
                     key={amt}
                     onPress={() => setAmount(amt)}
-                    style={[styles.presetChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, amount === amt && { backgroundColor: `${colors.primaryOrange}40`, borderColor: colors.primaryOrange }]}
+                    style={[styles.presetChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, amount === amt && { backgroundColor: `${colors.primary}40`, borderColor: colors.primary }]}
                   >
-                    <Text style={[styles.presetText, { color: colors.textSecondary }, amount === amt && { color: colors.primaryOrange }]}>₹{amt}</Text>
+                    <Text style={[styles.presetText, { color: colors.textSecondary }, amount === amt && { color: colors.primary }]}>₹{amt}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -328,14 +393,14 @@ export default function UserDonateScreen() {
                 placeholder="Custom Amount"
                 placeholderTextColor={colors.textSecondary}
                 keyboardType="numeric"
-                style={[styles.inputHighlight, { backgroundColor: colors.glassCard, borderColor: `${colors.gold}66`, color: colors.gold }]}
+                style={[styles.inputHighlight, { backgroundColor: colors.glassCard, borderColor: `${colors.accent}66`, color: colors.accent }]}
               />
             </View>
 
             {selectedComm.upiId && (
               <View style={styles.group}>
                 <TouchableOpacity style={styles.upiIntentBtn} onPress={handleDirectUpiPay} activeOpacity={0.85}>
-                  <LinearGradient colors={GRADIENTS.festival} style={styles.submitGradient}>
+                  <LinearGradient colors={GRADIENTS.primary} style={styles.submitGradient}>
                     <Ionicons name="scan-outline" size={20} color="#FFF" style={{ marginRight: 8 }} />
                     <Text style={[styles.submitText, { color: '#FFF' }]}>Pay with UPI App</Text>
                   </LinearGradient>
@@ -348,9 +413,9 @@ export default function UserDonateScreen() {
               <View style={styles.group}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>Scan to Pay via UPI *</Text>
 
-                <View style={[styles.qrContainer, { borderColor: `${colors.primaryOrange}4D`, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0,0,0,0.03)' }]}>
-                  <LinearGradient colors={[`${colors.primaryOrange}1A`, 'rgba(214,40,40,0.05)']} style={StyleSheet.absoluteFill} />
-                  <View style={[styles.qrWrapper, { shadowColor: colors.primaryOrange }]}>
+                <View style={[styles.qrContainer, { borderColor: `${colors.primary}4D`, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.03)' : 'rgba(0,0,0,0.03)' }]}>
+                  <LinearGradient colors={[`${colors.primary}1A`, 'rgba(214,40,40,0.05)']} style={StyleSheet.absoluteFill} />
+                  <View style={[styles.qrWrapper, { shadowColor: colors.primary }]}>
                     <Image source={{ uri: selectedComm.qrCodeS3Url }} style={styles.qrImage} resizeMode="contain" />
                   </View>
                   <Text style={[styles.qrHelperText, { color: colors.textSecondary }]}>Scan using PhonePe, GPay, or Paytm</Text>
@@ -401,7 +466,7 @@ export default function UserDonateScreen() {
             </View>
 
             <TouchableOpacity style={styles.submitBtn} onPress={handleDonateSubmit} disabled={submitting} activeOpacity={0.85}>
-              <LinearGradient colors={GRADIENTS.gold} style={styles.submitGradient}>
+              <LinearGradient colors={GRADIENTS.accent} style={styles.submitGradient}>
                 {submitting ? <ActivityIndicator color="#FFF" /> : (
                   <>
                     <Ionicons name="checkmark-circle-outline" size={20} color="#FFF" style={{ marginRight: 8 }} />
@@ -410,7 +475,7 @@ export default function UserDonateScreen() {
                 )}
               </LinearGradient>
             </TouchableOpacity>
-          </BlurView>
+          </View>
         )}
 
         {/* User's Personal Donation Receipts Section */}
@@ -418,21 +483,23 @@ export default function UserDonateScreen() {
           <>
             <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>My Donation Receipts</Text>
             {loadingReceipts ? (
-              <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 20 }} />
+              <ActivityIndicator color={colors.primary} style={{ marginVertical: 20 }} />
             ) : myReceipts.length === 0 ? (
-              <BlurView intensity={isDark ? 15 : 30} tint={isDark ? "dark" : "light"} style={[styles.emptyReceiptCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+              <View style={[styles.emptyReceiptCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
                 <Ionicons name="receipt-outline" size={32} color={colors.textSecondary} />
                 <Text style={[styles.emptyText, { color: colors.textSecondary }]}>You have no recorded donation receipts yet.</Text>
-              </BlurView>
+              </View>
             ) : (
               myReceipts.map((rec) => (
-                <BlurView key={rec.id} intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.receiptCard, { backgroundColor: `${colors.success}14`, borderColor: `${colors.success}4D` }]}>
+                <View key={rec.id} style={[styles.receiptCard, { backgroundColor: `${colors.success}14`, borderColor: `${colors.success}4D` }]}>
                   <View style={styles.receiptHeader}>
-                    <Text style={[styles.receiptNo, { color: colors.success }]}>Receipt #{rec.receiptNo || 'UTS-2026-REC'}</Text>
-                    <Text style={[styles.receiptAmount, { color: colors.success }]}>+₹{(rec.amount || 0).toLocaleString('en-IN')}</Text>
+                    <View style={{ flex: 1, paddingRight: 8 }}>
+                      <Text style={[styles.receiptNo, { color: colors.success }]} numberOfLines={1}>Receipt #{rec.receiptNo || 'UTS-2026-REC'}</Text>
+                    </View>
+                    <Text style={[styles.receiptAmount, { color: colors.success }]} numberOfLines={1}>+₹{(rec.amount || 0).toLocaleString('en-IN')}</Text>
                   </View>
-                  <Text style={[styles.donorTitle, { color: colors.textPrimary }]}>Donor: {rec.donorName || 'You'}</Text>
-                  <Text style={[styles.receiptMeta, { color: colors.textSecondary }]}>
+                  <Text style={[styles.donorTitle, { color: colors.textPrimary }]} numberOfLines={1}>Donor: {rec.donorName || 'You'}</Text>
+                  <Text style={[styles.receiptMeta, { color: colors.textSecondary }]} numberOfLines={2}>
                     🛕 {rec.committeeName || 'Sri Rama Youth Committee'} • {rec.purpose || 'Festival Contribution'} • {rec.paymentMethod || 'UPI'}
                   </Text>
                   {rec.status === 'PENDING' && (
@@ -441,7 +508,7 @@ export default function UserDonateScreen() {
                   {rec.status === 'REJECTED' && (
                     <Text style={{ fontSize: 11, color: '#EF476F', marginTop: 4, fontWeight: '700' }}>Payment Rejected ❌</Text>
                   )}
-                  <Text style={[styles.receiptDate, { color: colors.gold }]}>📅 {rec.date ? new Date(rec.date).toLocaleDateString() : 'Recent'}</Text>
+                  <Text style={[styles.receiptDate, { color: colors.accent }]}>📅 {rec.date ? new Date(rec.date).toLocaleDateString() : 'Recent'}</Text>
 
                   {rec.status === 'VERIFIED' && (
                     <TouchableOpacity
@@ -458,7 +525,7 @@ export default function UserDonateScreen() {
                       <Text style={[styles.downloadText, { color: colors.success }]}>Download Official Digital Receipt PDF</Text>
                     </TouchableOpacity>
                   )}
-                </BlurView>
+                </View>
               ))
             )}
           </>
@@ -471,10 +538,10 @@ export default function UserDonateScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { padding: 20 },
+  scrollContent: { padding: 20, paddingBottom: 80 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1 },
-  title: { fontSize: 18, fontWeight: '800' },
+  title: { fontSize: 18, fontWeight: '600' },
   subtitle: { fontSize: 11, marginTop: 2 },
   glassCard: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 24 },
 
@@ -491,7 +558,7 @@ const styles = StyleSheet.create({
 
   // Donation Form Styles
   verificationNoteCard: { flexDirection: 'row', padding: 16, borderRadius: 12, borderWidth: 1, marginBottom: 20, alignItems: 'center' },
-  verificationNoteTitle: { fontSize: 14, fontWeight: '800', marginBottom: 4 },
+  verificationNoteTitle: { fontSize: 14, fontWeight: '600', marginBottom: 4 },
   verificationNoteText: { fontSize: 12, lineHeight: 18 },
   selectedCommHeader: { paddingBottom: 16, marginBottom: 16, borderBottomWidth: 1 },
 
@@ -502,24 +569,24 @@ const styles = StyleSheet.create({
   presetChipActive: { },
   presetText: { fontSize: 12, fontWeight: '700' },
   presetTextActive: { },
-  inputHighlight: { borderRadius: 12, padding: 14, fontSize: 18, fontWeight: '800', borderWidth: 1 },
+  inputHighlight: { borderRadius: 12, padding: 14, fontSize: 18, fontWeight: '600', borderWidth: 1 },
   input: { borderRadius: 12, padding: 14, borderWidth: 1 },
   submitBtn: { marginTop: 10, borderRadius: 14, overflow: 'hidden' },
   submitGradient: { paddingVertical: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  submitText: { fontWeight: '800', fontSize: 15 },
+  submitText: { fontWeight: '600', fontSize: 15 },
   upiIntentBtn: { height: 52, borderRadius: 12, overflow: 'hidden', marginTop: 8 },
-  sectionTitle: { fontSize: 15, fontWeight: '800', marginBottom: 12 },
+  sectionTitle: { fontSize: 15, fontWeight: '600', marginBottom: 12 },
   emptyReceiptCard: { padding: 24, borderRadius: 16, alignItems: 'center', borderWidth: 1 },
   emptyText: { fontSize: 12, marginTop: 8, textAlign: 'center' },
   receiptCard: { borderRadius: 16, padding: 16, borderWidth: 1, marginBottom: 12 },
   receiptHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
-  receiptNo: { fontSize: 12, fontWeight: '800', letterSpacing: 0.5 },
-  receiptAmount: { fontSize: 18, fontWeight: '900' },
+  receiptNo: { fontSize: 12, fontWeight: '600', letterSpacing: 0.5 },
+  receiptAmount: { fontSize: 18, fontWeight: '700' },
   donorTitle: { fontSize: 13, fontWeight: '700' },
   receiptMeta: { fontSize: 11, marginTop: 4 },
   receiptDate: { fontSize: 10, marginTop: 4, fontWeight: '600' },
   downloadBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, alignSelf: 'flex-start', borderWidth: 1 },
-  downloadText: { fontSize: 11, fontWeight: '800' },
+  downloadText: { fontSize: 11, fontWeight: '600' },
   uploadBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 16, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed' },
   uploadBtnSuccess: { },
   uploadText: { fontSize: 14, fontWeight: '700' },

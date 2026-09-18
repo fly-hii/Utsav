@@ -12,12 +12,12 @@ export default function UserLoginScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { colors, isDark } = useAppTheme();
-  
+
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  
+
   // OTP flow state
   const [loginMethod, setLoginMethod] = useState<'PASSWORD' | 'OTP'>('PASSWORD');
   const [otpSent, setOtpSent] = useState(false);
@@ -73,7 +73,7 @@ export default function UserLoginScreen() {
 
     try {
       setLoading(true);
-      const res = loginMethod === 'PASSWORD' 
+      const res = loginMethod === 'PASSWORD'
         ? await AuthService.login(phone, password)
         : await AuthService.loginWithOtp(phone, otp);
 
@@ -93,39 +93,39 @@ export default function UserLoginScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
-      <KeyboardAvoidingView 
-        style={{ flex: 1 }} 
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
       >
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 30 },
-        ]}
-      >
-        <View style={styles.header}>
-          <Image source={require('../../assets/icon.png')} style={{ width: 150, height: 150, resizeMode: 'contain', alignSelf: 'center', marginBottom: 15 }} />
-          <Text style={[styles.title, { color: colors.gold }]}>Welcome to Utsav</Text>
-          <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Enter mobile credentials to log in and explore village festivals</Text>
-        </View>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={[
+            styles.content,
+            { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 30 },
+          ]}
+        >
+          <View style={styles.header}>
+            <Image source={require('../../assets/icon.png')} style={{ width: 150, height: 150, resizeMode: 'contain', alignSelf: 'center', marginBottom: 15 }} />
+            <Text style={[styles.title, { color: colors.accent }]}>Welcome to Utsav</Text>
+            <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Enter mobile credentials to log in and explore village festivals</Text>
+          </View>
 
-        <View style={styles.tabContainer}>
-          <TouchableOpacity 
-            style={[styles.tab, loginMethod === 'PASSWORD' && [styles.activeTab, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]]} 
-            onPress={() => setLoginMethod('PASSWORD')}
-          >
-            <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'PASSWORD' && [styles.activeTabText, { color: colors.primaryOrange }]]}>Password</Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            style={[styles.tab, loginMethod === 'OTP' && [styles.activeTab, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]]} 
-            onPress={() => setLoginMethod('OTP')}
-          >
-            <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'OTP' && [styles.activeTabText, { color: colors.primaryOrange }]]}>OTP</Text>
-          </TouchableOpacity>
-        </View>
+          <View style={styles.tabContainer}>
+            <TouchableOpacity
+              style={[styles.tab, loginMethod === 'PASSWORD' && [styles.activeTab, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]]}
+              onPress={() => setLoginMethod('PASSWORD')}
+            >
+              <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'PASSWORD' && [styles.activeTabText, { color: colors.primary }]]}>Password</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.tab, loginMethod === 'OTP' && [styles.activeTab, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]]}
+              onPress={() => setLoginMethod('OTP')}
+            >
+              <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'OTP' && [styles.activeTabText, { color: colors.primary }]]}>OTP</Text>
+            </TouchableOpacity>
+          </View>
 
           <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.card, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
             <View style={styles.group}>
@@ -162,9 +162,9 @@ export default function UserLoginScreen() {
                     </TouchableOpacity>
                   </View>
                 </View>
-                
+
                 <TouchableOpacity style={styles.forgotBtn} onPress={() => router.push('/(auth)/forgot-password')}>
-                  <Text style={[styles.forgotText, { color: colors.primaryOrange }]}>Forgot Password?</Text>
+                  <Text style={[styles.forgotText, { color: colors.primary }]}>Forgot Password?</Text>
                 </TouchableOpacity>
               </>
             ) : (
@@ -184,22 +184,22 @@ export default function UserLoginScreen() {
                     />
                   </View>
                 )}
-                
+
                 {!otpSent ? (
-                  <TouchableOpacity 
-                    style={[styles.btnSec, { borderColor: colors.glassBorder }, loading && styles.disabled]} 
+                  <TouchableOpacity
+                    style={[styles.btnSec, { borderColor: colors.glassBorder }, loading && styles.disabled]}
                     onPress={handleSendOtp}
                     disabled={loading}
                   >
                     {loading ? <ActivityIndicator color={colors.textPrimary} /> : <Text style={[styles.btnSecText, { color: colors.textPrimary }]}>Get OTP</Text>}
                   </TouchableOpacity>
                 ) : (
-                  <TouchableOpacity 
-                    style={styles.resendBtn} 
+                  <TouchableOpacity
+                    style={styles.resendBtn}
                     onPress={handleSendOtp}
                     disabled={countdown > 0 || loading}
                   >
-                    <Text style={[styles.resendText, { color: colors.primaryOrange }, countdown > 0 && { color: colors.textSecondary }]}>
+                    <Text style={[styles.resendText, { color: colors.primary }, countdown > 0 && { color: colors.textSecondary }]}>
                       {countdown > 0 ? `Resend OTP in ${countdown}s` : 'Resend OTP'}
                     </Text>
                   </TouchableOpacity>
@@ -209,7 +209,7 @@ export default function UserLoginScreen() {
 
             {(loginMethod === 'PASSWORD' || otpSent) && (
               <TouchableOpacity onPress={handleUserLogin} disabled={loading} activeOpacity={0.85}>
-                <LinearGradient colors={GRADIENTS.festival} style={styles.btn}>
+                <LinearGradient colors={GRADIENTS.primary} style={styles.btn}>
                   {loading ? (
                     <ActivityIndicator color="#FFF" />
                   ) : (
@@ -220,10 +220,10 @@ export default function UserLoginScreen() {
             )}
 
             <TouchableOpacity onPress={() => router.push('/(auth)/register')} style={styles.regLink}>
-              <Text style={[styles.regText, { color: colors.textSecondary }]}>New to Utsav? <Text style={{ color: colors.primaryOrange, fontWeight: '800' }}>Create Account</Text></Text>
+              <Text style={[styles.regText, { color: colors.textSecondary }]}>New to Utsav? <Text style={{ color: colors.primary, fontWeight: '600' }}>Create Account</Text></Text>
             </TouchableOpacity>
           </BlurView>
-      </ScrollView>
+        </ScrollView>
       </KeyboardAvoidingView>
     </LinearGradient>
   );
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   content: { padding: 24, justifyContent: 'center', minHeight: '100%' },
   header: { alignItems: 'center', marginBottom: 40 },
   emoji: { fontSize: 50, marginBottom: 12 },
-  title: { fontSize: 28, fontWeight: '900', marginBottom: 8 },
+  title: { fontSize: 28, fontWeight: '700', marginBottom: 8 },
   subtitle: { fontSize: 13, textAlign: 'center', paddingHorizontal: 20 },
   card: { borderRadius: 20, padding: 24, borderWidth: 1 },
   group: { marginBottom: 20 },
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
   input: { borderRadius: 12, padding: 14, borderWidth: 1 },
   passwordContainer: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 4, borderWidth: 1 },
   btn: { borderRadius: 12, paddingVertical: 16, alignItems: 'center', marginTop: 10 },
-  btnText: { fontSize: 15, fontWeight: '800', letterSpacing: 0.5 },
+  btnText: { fontSize: 15, fontWeight: '600', letterSpacing: 0.5 },
   regLink: { marginTop: 24, alignItems: 'center' },
   regText: { fontSize: 13 },
   tabContainer: { flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.1)', borderRadius: 12, padding: 4, marginBottom: 20 },
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   btnSec: { backgroundColor: 'rgba(0,0,0,0.1)', borderRadius: 12, paddingVertical: 14, alignItems: 'center', borderWidth: 1, marginBottom: 15 },
   btnSecText: { fontSize: 15, fontWeight: '700' },
   disabled: { opacity: 0.5 },
-  otpInputStyle: { fontSize: 22, letterSpacing: 6, fontWeight: '800' },
+  otpInputStyle: { fontSize: 22, letterSpacing: 6, fontWeight: '600' },
   resendBtn: { alignItems: 'center', marginBottom: 15 },
   resendText: { fontSize: 13, fontWeight: '700' },
 });

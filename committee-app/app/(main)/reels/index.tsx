@@ -40,7 +40,7 @@ const ReelThumbnail = ({ item }: { item: any }) => {
   if (thumb) {
     return <Image source={{ uri: thumb }} style={StyleSheet.absoluteFill} resizeMode="cover" />;
   }
-  return <Ionicons name="film" size={24} color={COLORS.primaryOrange} />;
+  return <Ionicons name="film" size={24} color={COLORS.primary} />;
 };
 import { ReelService } from '../../../services/api';
 import { useCommittee } from '../_layout';
@@ -157,8 +157,11 @@ export default function CommitteeReelsManagementScreen() {
       Alert.alert(
         'Reel Published!',
         'Your festival reel has been securely uploaded to S3 and is now live!',
-        [{ text: 'Awesome!', onPress: () => {
-          setVideoUri(null); setActiveTab('LIST'); fetchReels(); } }]
+        [{
+          text: 'Awesome!', onPress: () => {
+            setVideoUri(null); setActiveTab('LIST'); fetchReels();
+          }
+        }]
       );
     } catch (err: any) {
       console.error('Reel upload error:', err);
@@ -231,7 +234,7 @@ export default function CommitteeReelsManagementScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <View style={[styles.scrollContent, { paddingTop: insets.top + 16, paddingBottom: 20, flex: 1 }]}>
         {/* Navigation Header */}
         <View style={styles.headerRow}>
@@ -248,32 +251,32 @@ export default function CommitteeReelsManagementScreen() {
         <View style={[styles.tabSegmentRow, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)' }]}>
           <TouchableOpacity
             onPress={() => setActiveTab('LIST')}
-            style={[styles.tabBtn, activeTab === 'LIST' && [styles.tabBtnActive, { borderColor: colors.primaryOrange }]]}
+            style={[styles.tabBtn, activeTab === 'LIST' && [styles.tabBtnActive, { borderColor: colors.primary }]]}
             activeOpacity={0.8}
           >
             <Ionicons
               name="film-outline"
               size={18}
-              color={activeTab === 'LIST' ? colors.primaryOrange : colors.textMuted}
+              color={activeTab === 'LIST' ? colors.primary : colors.textMuted}
               style={{ marginRight: 6 }}
             />
-            <Text style={[styles.tabText, { color: colors.textMuted }, activeTab === 'LIST' && [styles.tabTextActive, { color: colors.primaryOrange }]]}>
+            <Text style={[styles.tabText, { color: colors.textMuted }, activeTab === 'LIST' && [styles.tabTextActive, { color: colors.primary }]]}>
               Published Reels ({reels.length})
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             onPress={() => setActiveTab('CREATE')}
-            style={[styles.tabBtn, activeTab === 'CREATE' && [styles.tabBtnActive, { borderColor: colors.primaryOrange }]]}
+            style={[styles.tabBtn, activeTab === 'CREATE' && [styles.tabBtnActive, { borderColor: colors.primary }]]}
             activeOpacity={0.8}
           >
             <Ionicons
               name="cloud-upload-outline"
               size={18}
-              color={activeTab === 'CREATE' ? colors.primaryOrange : colors.textMuted}
+              color={activeTab === 'CREATE' ? colors.primary : colors.textMuted}
               style={{ marginRight: 6 }}
             />
-            <Text style={[styles.tabText, { color: colors.textMuted }, activeTab === 'CREATE' && [styles.tabTextActive, { color: colors.primaryOrange }]]}>+ Post New Reel</Text>
+            <Text style={[styles.tabText, { color: colors.textMuted }, activeTab === 'CREATE' && [styles.tabTextActive, { color: colors.primary }]]}>+ Post New Reel</Text>
           </TouchableOpacity>
         </View>
 
@@ -282,7 +285,7 @@ export default function CommitteeReelsManagementScreen() {
           <View style={{ flex: 1 }}>
             {loadingReels ? (
               <View style={styles.loadingBox}>
-                <ActivityIndicator color={colors.primaryOrange} size="large" />
+                <ActivityIndicator color={colors.primary} size="large" />
                 <Text style={{ color: colors.textSecondary, marginTop: 12, fontSize: 12 }}>
                   Loading Published Video Reels...
                 </Text>
@@ -292,7 +295,7 @@ export default function CommitteeReelsManagementScreen() {
                 <Ionicons name="videocam-off-outline" size={48} color={colors.textMuted} />
                 <Text style={[styles.emptyTitle, { color: colors.textPrimary }]}>No Published Reels Yet</Text>
                 <Text style={[styles.emptySub, { color: colors.textSecondary }]}>Post short videos (up to 5 minutes) of festival celebrations to engage devotees.</Text>
-                <TouchableOpacity onPress={() => setActiveTab('CREATE')} style={[styles.createNowBtn, { backgroundColor: colors.primaryOrange }]} activeOpacity={0.85}>
+                <TouchableOpacity onPress={() => setActiveTab('CREATE')} style={[styles.createNowBtn, { backgroundColor: colors.primary }]} activeOpacity={0.85}>
                   <Text style={styles.createNowText}>+ Post First Video Reel</Text>
                 </TouchableOpacity>
               </BlurView>
@@ -300,7 +303,7 @@ export default function CommitteeReelsManagementScreen() {
               <FlatList
                 data={reels}
                 keyExtractor={(item) => item.id}
-                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primaryOrange} />}
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
                 contentContainerStyle={{ paddingBottom: 20 }}
                 renderItem={({ item }) => (
                   <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.reelCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
@@ -313,7 +316,7 @@ export default function CommitteeReelsManagementScreen() {
                         <Text style={[styles.reelCaption, { color: colors.textPrimary }]} numberOfLines={2}>
                           {item.caption || 'Festival Celebration Reel'}
                         </Text>
-                        <Text style={[styles.reelHashtags, { color: colors.saffron }]} numberOfLines={1}>
+                        <Text style={[styles.reelHashtags, { color: colors.accent }]} numberOfLines={1}>
                           {item.hashtags || '#Utsav2026'}
                         </Text>
                         <View style={styles.metricsRow}>
@@ -365,88 +368,88 @@ export default function CommitteeReelsManagementScreen() {
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             keyboardVerticalOffset={Platform.OS === 'ios' ? 120 : 20}
           >
-          <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-            <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={styles.group}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>Festival Video Reel File (Max 5 Min / 500 MB)</Text>
-                {videoUri ? (
-                  <View style={[styles.videoPreviewContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)', borderColor: colors.glassBorder }]}>
-                    <View style={styles.videoPreviewBox}>
-                      {Platform.OS === 'web' ? (
-                        // @ts-ignore
-                        <video
-                          src={videoUri}
-                          controls
-                          autoPlay
-                          loop
-                          style={{ width: '100%', height: 220, borderRadius: 12, objectFit: 'cover' }}
-                        />
-                      ) : (
-                        <VideoView
-                          player={player}
-                          style={{ width: '100%', height: 220, borderRadius: 12 }}
-                        />
-                      )}
-                    </View>
-
-                    <View style={styles.previewFooterRow}>
-                      <View style={styles.previewBadge}>
-                        <Ionicons name="film" size={14} color="#06D6A0" style={{ marginRight: 4 }} />
-                        <Text style={styles.previewBadgeText}>Attached Video Preview 🎬</Text>
+            <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+              <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
+                <View style={styles.group}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>Festival Video Reel File (Max 5 Min / 500 MB)</Text>
+                  {videoUri ? (
+                    <View style={[styles.videoPreviewContainer, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(0, 0, 0, 0.03)', borderColor: colors.glassBorder }]}>
+                      <View style={styles.videoPreviewBox}>
+                        {Platform.OS === 'web' ? (
+                          // @ts-ignore
+                          <video
+                            src={videoUri}
+                            controls
+                            autoPlay
+                            loop
+                            style={{ width: '100%', height: 220, borderRadius: 12, objectFit: 'cover' }}
+                          />
+                        ) : (
+                          <VideoView
+                            player={player}
+                            style={{ width: '100%', height: 220, borderRadius: 12 }}
+                          />
+                        )}
                       </View>
 
-                      <TouchableOpacity onPress={handlePickVideo} style={styles.changeVideoBtn} activeOpacity={0.8}>
-                        <Ionicons name="swap-horizontal" size={14} color={colors.primaryOrange} style={{ marginRight: 4 }} />
-                        <Text style={[styles.changeVideoText, { color: colors.primaryOrange }]}>Change Video</Text>
-                      </TouchableOpacity>
+                      <View style={styles.previewFooterRow}>
+                        <View style={styles.previewBadge}>
+                          <Ionicons name="film" size={14} color="#06D6A0" style={{ marginRight: 4 }} />
+                          <Text style={styles.previewBadgeText}>Attached Video Preview 🎬</Text>
+                        </View>
+
+                        <TouchableOpacity onPress={handlePickVideo} style={styles.changeVideoBtn} activeOpacity={0.8}>
+                          <Ionicons name="swap-horizontal" size={14} color={colors.primary} style={{ marginRight: 4 }} />
+                          <Text style={[styles.changeVideoText, { color: colors.primary }]}>Change Video</Text>
+                        </TouchableOpacity>
+                      </View>
                     </View>
-                  </View>
-                ) : (
-                  <TouchableOpacity onPress={handlePickVideo} style={[styles.uploadBtn, { borderColor: colors.primaryOrange }]} activeOpacity={0.8}>
-                    <Ionicons name="videocam-outline" size={36} color={colors.primaryOrange} />
-                    <Text style={[styles.uploadText, { color: colors.primaryOrange }]}>Select Vertical Video from Gallery (Any Format up to 5 min)</Text>
-                  </TouchableOpacity>
-                )}
-              </View>
-
-              <View style={styles.group}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>Caption</Text>
-                <TextInput
-                  value={caption}
-                  onChangeText={setCaption}
-                  placeholder="e.g. Grand Sitarama Kalyanam Rathotsavam Procession!"
-                  placeholderTextColor={colors.textMuted}
-                  multiline
-                  numberOfLines={3}
-                  style={[styles.input, { height: 75, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)', color: colors.textPrimary, borderColor: colors.glassBorder }]}
-                />
-              </View>
-
-              <View style={styles.group}>
-                <Text style={[styles.label, { color: colors.textSecondary }]}>Hashtags</Text>
-                <TextInput
-                  value={hashtags}
-                  onChangeText={setHashtags}
-                  placeholder="#VillageFestival #Utsav #SriRama"
-                  placeholderTextColor={colors.textMuted}
-                  style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)', color: colors.textPrimary, borderColor: colors.glassBorder }]}
-                />
-              </View>
-
-              <TouchableOpacity onPress={handleSubmitNewReel} disabled={submitting} activeOpacity={0.85}>
-                <LinearGradient colors={GRADIENTS.festival} style={styles.btn}>
-                  {submitting ? (
-                    <ActivityIndicator color="#FFF" />
                   ) : (
-                    <>
-                      <Ionicons name="cloud-upload-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
-                      <Text style={styles.btnText}>Upload & Publish Reel to Village Feed</Text>
-                    </>
+                    <TouchableOpacity onPress={handlePickVideo} style={[styles.uploadBtn, { borderColor: colors.primary }]} activeOpacity={0.8}>
+                      <Ionicons name="videocam-outline" size={36} color={colors.primary} />
+                      <Text style={[styles.uploadText, { color: colors.primary }]}>Select Vertical Video from Gallery (Any Format up to 5 min)</Text>
+                    </TouchableOpacity>
                   )}
-                </LinearGradient>
-              </TouchableOpacity>
-            </BlurView>
-          </ScrollView>
+                </View>
+
+                <View style={styles.group}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>Caption</Text>
+                  <TextInput
+                    value={caption}
+                    onChangeText={setCaption}
+                    placeholder="e.g. Grand Sitarama Kalyanam Rathotsavam Procession!"
+                    placeholderTextColor={colors.textMuted}
+                    multiline
+                    numberOfLines={3}
+                    style={[styles.input, { height: 75, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)', color: colors.textPrimary, borderColor: colors.glassBorder }]}
+                  />
+                </View>
+
+                <View style={styles.group}>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>Hashtags</Text>
+                  <TextInput
+                    value={hashtags}
+                    onChangeText={setHashtags}
+                    placeholder="#VillageFestival #Utsav #SriRama"
+                    placeholderTextColor={colors.textMuted}
+                    style={[styles.input, { backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)', color: colors.textPrimary, borderColor: colors.glassBorder }]}
+                  />
+                </View>
+
+                <TouchableOpacity onPress={handleSubmitNewReel} disabled={submitting} activeOpacity={0.85}>
+                  <LinearGradient colors={GRADIENTS.primary} style={styles.btn}>
+                    {submitting ? (
+                      <ActivityIndicator color="#FFF" />
+                    ) : (
+                      <>
+                        <Ionicons name="cloud-upload-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
+                        <Text style={styles.btnText}>Upload & Publish Reel to Village Feed</Text>
+                      </>
+                    )}
+                  </LinearGradient>
+                </TouchableOpacity>
+              </BlurView>
+            </ScrollView>
           </KeyboardAvoidingView>
         )}
 
@@ -503,7 +506,7 @@ export default function CommitteeReelsManagementScreen() {
                     <Text style={{ color: colors.textMuted, fontWeight: '700' }}>Cancel</Text>
                   </TouchableOpacity>
 
-                  <TouchableOpacity onPress={handleSaveEdit} disabled={savingEdit} style={[styles.saveBtn, { backgroundColor: colors.primaryOrange }]}>
+                  <TouchableOpacity onPress={handleSaveEdit} disabled={savingEdit} style={[styles.saveBtn, { backgroundColor: colors.primary }]}>
                     {savingEdit ? <ActivityIndicator color="#FFF" /> : <Text style={styles.saveBtnText}>Save Changes</Text>}
                   </TouchableOpacity>
                 </View>
@@ -521,24 +524,24 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255, 255, 255, 0.1)', justifyContent: 'center', alignItems: 'center', marginRight: 12 },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.textPrimary },
+  title: { fontSize: 20, fontWeight: '600', color: COLORS.textPrimary },
   subtitle: { fontSize: 11, color: COLORS.textSecondary, marginTop: 2 },
   tabSegmentRow: { flexDirection: 'row', backgroundColor: 'rgba(255, 255, 255, 0.08)', borderRadius: 14, padding: 4, marginBottom: 16 },
   tabBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  tabBtnActive: { backgroundColor: 'rgba(255, 107, 53, 0.2)', borderWidth: 1, borderColor: COLORS.primaryOrange },
+  tabBtnActive: { backgroundColor: 'rgba(79, 70, 229, 0.15)', borderWidth: 1, borderColor: COLORS.primary },
   tabText: { fontSize: 12, fontWeight: '600', color: COLORS.textMuted },
-  tabTextActive: { color: COLORS.primaryOrange, fontWeight: '800' },
+  tabTextActive: { color: COLORS.primary, fontWeight: '600' },
   loadingBox: { padding: 40, alignItems: 'center' },
   emptyCard: { padding: 32, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard },
-  emptyTitle: { fontSize: 16, fontWeight: '800', color: COLORS.textPrimary, marginTop: 12 },
+  emptyTitle: { fontSize: 16, fontWeight: '600', color: COLORS.textPrimary, marginTop: 12 },
   emptySub: { fontSize: 12, color: COLORS.textSecondary, textAlign: 'center', marginTop: 4, marginBottom: 16 },
-  createNowBtn: { backgroundColor: COLORS.primaryOrange, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
-  createNowText: { color: '#FFF', fontWeight: '800', fontSize: 12 },
+  createNowBtn: { backgroundColor: COLORS.primary, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12 },
+  createNowText: { color: '#FFF', fontWeight: '600', fontSize: 12 },
   reelCard: { padding: 14, borderRadius: 16, marginBottom: 12, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard },
   reelCardHeader: { flexDirection: 'row', alignItems: 'flex-start' },
   thumbnailSim: { width: 64, height: 84, borderRadius: 10, backgroundColor: 'rgba(255, 255, 255, 0.1)', overflow: 'hidden', justifyContent: 'center', alignItems: 'center' },
-  reelCaption: { fontSize: 13, fontWeight: '800', color: COLORS.textPrimary },
-  reelHashtags: { fontSize: 11, color: COLORS.saffron, marginTop: 2 },
+  reelCaption: { fontSize: 13, fontWeight: '600', color: COLORS.textPrimary },
+  reelHashtags: { fontSize: 11, color: COLORS.accent, marginTop: 2 },
   metricsRow: { flexDirection: 'row', gap: 10, marginTop: 8 },
   metricText: { fontSize: 10, color: COLORS.textSecondary, fontWeight: '600' },
   reelCardActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 12, marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(255, 255, 255, 0.1)' },
@@ -550,15 +553,15 @@ const styles = StyleSheet.create({
   group: { marginBottom: 16 },
   label: { fontSize: 11, fontWeight: '600', color: COLORS.textSecondary, marginBottom: 6 },
   input: { backgroundColor: 'rgba(255, 255, 255, 0.05)', borderWidth: 1, borderColor: COLORS.glassBorder, borderRadius: 12, padding: 12, color: COLORS.textPrimary, fontSize: 13 },
-  uploadBtn: { alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: COLORS.primaryOrange, backgroundColor: 'rgba(255, 107, 53, 0.08)' },
-  uploadText: { fontSize: 13, fontWeight: '600', color: COLORS.primaryOrange },
+  uploadBtn: { alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24, borderRadius: 14, borderWidth: 1, borderStyle: 'dashed', borderColor: COLORS.primary, backgroundColor: 'rgba(79, 70, 229, 0.08)' },
+  uploadText: { fontSize: 13, fontWeight: '600', color: COLORS.primary },
   videoPreviewContainer: { borderRadius: 16, padding: 10, backgroundColor: 'rgba(255, 255, 255, 0.04)', borderWidth: 1, borderColor: COLORS.glassBorder },
   videoPreviewBox: { borderRadius: 12, overflow: 'hidden', backgroundColor: '#000', marginBottom: 10 },
   previewFooterRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 4 },
   previewBadge: { flexDirection: 'row', alignItems: 'center' },
   previewBadgeText: { color: '#06D6A0', fontSize: 11, fontWeight: '700' },
-  changeVideoBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255, 107, 53, 0.15)', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(255, 107, 53, 0.4)' },
-  changeVideoText: { color: COLORS.primaryOrange, fontSize: 11, fontWeight: '700' },
+  changeVideoBtn: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(79, 70, 229, 0.15)', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(79, 70, 229, 0.4)' },
+  changeVideoText: { color: COLORS.primary, fontSize: 11, fontWeight: '700' },
   btn: { padding: 14, borderRadius: 12, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 10 },
   btnText: { color: COLORS.textPrimary, fontWeight: '700', fontSize: 14 },
 
@@ -566,9 +569,9 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', padding: 20 },
   modalCard: { padding: 20, borderRadius: 20, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: '#1F1F30' },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  modalTitle: { fontSize: 16, fontWeight: '800', color: COLORS.textPrimary },
+  modalTitle: { fontSize: 16, fontWeight: '600', color: COLORS.textPrimary },
   modalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 12, marginTop: 16 },
   cancelBtn: { paddingHorizontal: 16, paddingVertical: 10, borderRadius: 10, backgroundColor: 'rgba(255, 255, 255, 0.1)' },
-  saveBtn: { paddingHorizontal: 18, paddingVertical: 10, borderRadius: 10, backgroundColor: COLORS.primaryOrange },
-  saveBtnText: { color: '#FFF', fontWeight: '800', fontSize: 12 },
+  saveBtn: { paddingHorizontal: 18, paddingVertical: 10, borderRadius: 10, backgroundColor: COLORS.primary },
+  saveBtnText: { color: '#FFF', fontWeight: '600', fontSize: 12 },
 });

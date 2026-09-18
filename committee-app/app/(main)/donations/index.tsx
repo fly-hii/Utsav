@@ -144,7 +144,7 @@ export default function AddDonationScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Header with Back Button */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -175,7 +175,7 @@ export default function AddDonationScreen() {
 
           {/* Collapsible Form Header */}
           <TouchableOpacity
-            style={[styles.formToggle, { backgroundColor: `${colors.primaryOrange}1A`, borderColor: `${colors.primaryOrange}4D` }]}
+            style={[styles.formToggle, { backgroundColor: `${colors.primary}1A`, borderColor: `${colors.primary}4D` }]}
             onPress={() => {
               LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
               setFormExpanded(!formExpanded);
@@ -183,8 +183,8 @@ export default function AddDonationScreen() {
             activeOpacity={0.8}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Ionicons name="add-circle-outline" size={20} color={colors.primaryOrange} style={{ marginRight: 8 }} />
-              <Text style={[styles.formToggleText, { color: colors.primaryOrange }]}>
+              <Ionicons name="add-circle-outline" size={20} color={colors.primary} style={{ marginRight: 8 }} />
+              <Text style={[styles.formToggleText, { color: colors.primary }]}>
                 {formExpanded ? 'Collapse Form' : 'Add New Donation'}
               </Text>
             </View>
@@ -210,7 +210,7 @@ export default function AddDonationScreen() {
 
               <View style={styles.group}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>Donation Amount (₹) *</Text>
-                <TextInput value={amount} onChangeText={setAmount} placeholder="e.g. 5000" placeholderTextColor={colors.textMuted} keyboardType="numeric" style={[styles.input, { backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.3)', color: colors.gold, borderColor: colors.glassBorder, fontSize: 18, fontWeight: '700' }]} />
+                <TextInput value={amount} onChangeText={setAmount} placeholder="e.g. 5000" placeholderTextColor={colors.textMuted} keyboardType="numeric" style={[styles.input, { backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.3)', color: colors.accent, borderColor: colors.glassBorder, fontSize: 18, fontWeight: '700' }]} />
               </View>
 
               <View style={styles.group}>
@@ -221,14 +221,14 @@ export default function AddDonationScreen() {
               <Text style={[styles.label, { color: colors.textSecondary }]}>Payment Method</Text>
               <View style={styles.methodRow}>
                 {(['CASH', 'UPI', 'CHEQUE'] as const).map((method) => (
-                  <TouchableOpacity key={method} style={[styles.methodChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, paymentMethod === method && [styles.methodActive, { backgroundColor: `${colors.primaryOrange}40`, borderColor: colors.primaryOrange }]]} onPress={() => setPaymentMethod(method)}>
-                    <Text style={[styles.methodText, { color: colors.textSecondary }, paymentMethod === method && [styles.methodTextActive, { color: colors.primaryOrange }]]}>{method}</Text>
+                  <TouchableOpacity key={method} style={[styles.methodChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, paymentMethod === method && [styles.methodActive, { backgroundColor: `${colors.primary}40`, borderColor: colors.primary }]]} onPress={() => setPaymentMethod(method)}>
+                    <Text style={[styles.methodText, { color: colors.textSecondary }, paymentMethod === method && [styles.methodTextActive, { color: colors.primary }]]}>{method}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
 
               <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit} disabled={submitting} activeOpacity={0.85}>
-                <LinearGradient colors={GRADIENTS.festival} style={styles.submitGradient}>
+                <LinearGradient colors={GRADIENTS.primary} style={styles.submitGradient}>
                   {submitting ? (
                     <ActivityIndicator color="#FFF" />
                   ) : (
@@ -252,10 +252,10 @@ export default function AddDonationScreen() {
               {(['ALL', 'PENDING', 'VERIFIED', 'REJECTED'] as const).map(status => (
                 <TouchableOpacity 
                   key={status} 
-                  style={[styles.filterChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, filterStatus === status && [styles.filterChipActive, { backgroundColor: `${colors.primaryOrange}33`, borderColor: colors.primaryOrange }]]}
+                  style={[styles.filterChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, filterStatus === status && [styles.filterChipActive, { backgroundColor: `${colors.primary}33`, borderColor: colors.primary }]]}
                   onPress={() => handleFilterPress(status)}
                 >
-                  <Text style={[styles.filterChipText, { color: colors.textSecondary }, filterStatus === status && [styles.filterChipTextActive, { color: colors.primaryOrange }]]}>
+                  <Text style={[styles.filterChipText, { color: colors.textSecondary }, filterStatus === status && [styles.filterChipTextActive, { color: colors.primary }]]}>
                     {status === 'ALL' ? 'All' : status}
                   </Text>
                 </TouchableOpacity>
@@ -263,7 +263,7 @@ export default function AddDonationScreen() {
             </ScrollView>
 
             {loading ? (
-              <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 14 }} />
+              <ActivityIndicator color={colors.primary} style={{ marginVertical: 14 }} />
             ) : sortedAndFilteredDonations.length === 0 ? (
               <BlurView intensity={isDark ? 15 : 30} tint={isDark ? "dark" : "light"} style={[styles.emptyCard, { borderColor: colors.glassBorder }]}>
                 <Text style={[styles.emptyText, { color: colors.textMuted }]}>No donations found.</Text>
@@ -271,15 +271,15 @@ export default function AddDonationScreen() {
             ) : (
               sortedAndFilteredDonations.map((item: any) => (
                 <TouchableOpacity key={item.id} onPress={() => { if (item.status === 'PENDING') setSelectedDonation(item); }} activeOpacity={0.8}>
-                  <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.itemCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }, item.status === 'PENDING' && { borderColor: colors.gold, backgroundColor: `${colors.gold}1A` }]}>
+                  <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.itemCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }, item.status === 'PENDING' && { borderColor: colors.accent, backgroundColor: `${colors.accent}1A` }]}>
                     <View style={styles.itemHeader}>
                       <Text style={[styles.donorTitle, { color: colors.textPrimary }]}>{item.donorName}</Text>
-                      <Text style={[styles.itemAmount, { color: colors.success }, item.status === 'PENDING' && { color: colors.gold }]}>+₹{(item.amount || 0).toLocaleString('en-IN')}</Text>
+                      <Text style={[styles.itemAmount, { color: colors.success }, item.status === 'PENDING' && { color: colors.accent }]}>+₹{(item.amount || 0).toLocaleString('en-IN')}</Text>
                     </View>
                     <Text style={[styles.itemSub, { color: colors.textSecondary }]}>{item.purpose || 'General Donation'} • {item.paymentMethod || 'CASH'}</Text>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                        {item.receiptNo && <Text style={[styles.receiptTag, { color: colors.gold }]}>Receipt #{item.receiptNo}</Text>}
+                        {item.receiptNo && <Text style={[styles.receiptTag, { color: colors.accent }]}>Receipt #{item.receiptNo}</Text>}
                         {item.status === 'VERIFIED' && (
                           <TouchableOpacity 
                             style={{ flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: `${colors.success}33`, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 }}
@@ -297,8 +297,8 @@ export default function AddDonationScreen() {
                         )}
                       </View>
                       {item.status === 'PENDING' && (
-                        <View style={[styles.pendingBadge, { backgroundColor: `${colors.gold}33` }]}>
-                          <Text style={[styles.pendingText, { color: colors.gold }]}>Verification Pending</Text>
+                        <View style={[styles.pendingBadge, { backgroundColor: `${colors.accent}33` }]}>
+                          <Text style={[styles.pendingText, { color: colors.accent }]}>Verification Pending</Text>
                         </View>
                       )}
                       {item.status === 'REJECTED' && (
@@ -339,7 +339,7 @@ export default function AddDonationScreen() {
             </ScrollView>
 
             {verifying ? (
-              <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 20 }} />
+              <ActivityIndicator color={colors.primary} style={{ marginVertical: 20 }} />
             ) : (
               <View style={{ flexDirection: 'row', gap: 12 }}>
                 <TouchableOpacity style={[styles.modalBtn, { backgroundColor: `${colors.error}33`, borderColor: colors.error }]} onPress={() => handleVerify('REJECTED')}>
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1 },
-  title: { fontSize: 20, fontWeight: '800' },
+  title: { fontSize: 20, fontWeight: '600' },
   subtitle: { fontSize: 12, marginTop: 2 },
   formToggle: {
     flexDirection: 'row',
@@ -385,23 +385,23 @@ const styles = StyleSheet.create({
   methodTextActive: { },
   submitBtn: { marginTop: 12, borderRadius: 14, overflow: 'hidden' },
   submitGradient: { paddingVertical: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  submitText: { fontWeight: '800', fontSize: 14 },
-  sectionTitle: { fontSize: 15, fontWeight: '800', marginBottom: 12 },
+  submitText: { fontWeight: '600', fontSize: 14 },
+  sectionTitle: { fontSize: 15, fontWeight: '600', marginBottom: 12 },
   emptyCard: { padding: 16, borderRadius: 14, alignItems: 'center', borderWidth: 1 },
   emptyText: { fontSize: 12 },
   itemCard: { borderRadius: 14, padding: 14, marginBottom: 10, borderWidth: 1 },
   itemHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   donorTitle: { fontSize: 14, fontWeight: '700' },
-  itemAmount: { fontSize: 15, fontWeight: '800' },
+  itemAmount: { fontSize: 15, fontWeight: '600' },
   itemSub: { fontSize: 11, marginTop: 4 },
   receiptTag: { fontSize: 10, fontWeight: '700', marginTop: 4 },
   pendingBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
-  pendingText: { fontSize: 10, fontWeight: '800' },
+  pendingText: { fontSize: 10, fontWeight: '600' },
   modalOverlay: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
   modalContent: { width: '100%', borderRadius: 24, padding: 20, borderWidth: 1 },
-  modalTitle: { fontSize: 18, fontWeight: '800' },
+  modalTitle: { fontSize: 18, fontWeight: '600' },
   modalBtn: { flex: 1, paddingVertical: 14, borderRadius: 12, alignItems: 'center', borderWidth: 1 },
-  modalBtnText: { fontSize: 14, fontWeight: '800' },
+  modalBtnText: { fontSize: 14, fontWeight: '600' },
   filterChip: { paddingHorizontal: 16, paddingVertical: 8, borderRadius: 20, borderWidth: 1, marginRight: 8 },
   filterChipActive: { },
   filterChipText: { fontSize: 12, fontWeight: '700' },

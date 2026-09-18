@@ -3,7 +3,6 @@ import { View, Text, StyleSheet, FlatList, ActivityIndicator, TouchableOpacity, 
 import { Stack } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
 import { api } from '../../services/api';
 import { GRADIENTS } from '../../constants/theme';
@@ -61,22 +60,22 @@ export default function NotificationsScreen() {
     const isUnread = !item.isRead;
     return (
       <TouchableOpacity onPress={() => markAsRead(item.id, item.isRead)} activeOpacity={0.8}>
-        <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.card, { borderColor: colors.glassBorder, backgroundColor: isDark ? 'transparent' : 'rgba(255, 255, 255, 0.5)' }, isUnread && { borderColor: `${colors.primaryOrange}4D`, backgroundColor: `${colors.primaryOrange}0D` }]}>
+        <View style={[styles.card, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }, isUnread && { borderColor: `${colors.primary}4D`, backgroundColor: `${colors.primary}0D` }]}>
           <View style={styles.iconContainer}>
-            <Ionicons name={isUnread ? 'notifications' : 'notifications-outline'} size={24} color={isUnread ? colors.primaryOrange : colors.textMuted} />
+            <Ionicons name={isUnread ? 'notifications' : 'notifications-outline'} size={24} color={isUnread ? colors.primary : colors.textMuted} />
           </View>
           <View style={styles.contentContainer}>
-            <Text style={[styles.title, { color: colors.textPrimary }, isUnread && { color: colors.primaryOrange }]}>{item.title}</Text>
+            <Text style={[styles.title, { color: colors.textPrimary }, isUnread && { color: colors.primary }]} numberOfLines={1}>{item.title}</Text>
             <Text style={[styles.body, { color: colors.textSecondary }]}>{item.body}</Text>
             <Text style={[styles.time, { color: colors.textMuted }]}>{new Date(item.createdAt).toLocaleString()}</Text>
           </View>
-        </BlurView>
+        </View>
       </TouchableOpacity>
     );
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <Stack.Screen
         options={{
           headerShown: true,
@@ -86,7 +85,7 @@ export default function NotificationsScreen() {
           headerTintColor: colors.textPrimary,
           headerRight: () => (
             <TouchableOpacity onPress={markAllAsRead} style={{ marginRight: 15 }}>
-              <Ionicons name="checkmark-done-circle-outline" size={24} color={colors.primaryOrange} />
+              <Ionicons name="checkmark-done-circle-outline" size={24} color={colors.primary} />
             </TouchableOpacity>
           ),
         }}
@@ -94,14 +93,14 @@ export default function NotificationsScreen() {
       
       <View style={[styles.listContainer, { paddingTop: insets.top + 50 }]}>
         {loading ? (
-          <ActivityIndicator size="large" color={colors.primaryOrange} style={{ marginTop: 50 }} />
+          <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 50 }} />
         ) : (
           <FlatList
             data={notifications}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
-            contentContainerStyle={{ padding: 15, paddingBottom: insets.bottom + 20 }}
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={colors.primaryOrange} />}
+            contentContainerStyle={{ padding: 15, paddingBottom: 80 }}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={colors.primary} />}
             ListEmptyComponent={() => (
               <View style={styles.emptyContainer}>
                 <Ionicons name="notifications-off-outline" size={64} color={colors.textMuted} />

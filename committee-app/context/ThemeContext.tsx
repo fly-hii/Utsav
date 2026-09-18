@@ -16,7 +16,7 @@ const ThemeContext = createContext<ThemeContextData>({
   theme: 'dark',
   isDark: true,
   colors: darkColors,
-  setTheme: () => {},
+  setTheme: () => { },
 });
 
 export const useAppTheme = () => useContext(ThemeContext);

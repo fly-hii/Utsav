@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
-import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
-import { GRADIENTS } from '../../constants/theme';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CommitteeManagementService } from '../../services/api';
@@ -60,45 +58,49 @@ export default function CommitteeDashboardScreen() {
     fetchDashboardData();
   };
 
+  // Light theme matching the image, falling back gracefully for dark mode
+  const bgMain = isDark ? colors.background : '#F8F9FA';
+  const textTitle = isDark ? colors.textPrimary : '#111827';
+  const textSub = isDark ? colors.textSecondary : '#6B7280';
+  const cardBg = isDark ? colors.glassCard : '#FFFFFF';
+  const cardBorder = isDark ? colors.glassBorder : '#E5E7EB';
+
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <View style={[styles.container, { backgroundColor: bgMain }]}>
       {/* Top Header */}
-      <BlurView intensity={isDark ? 30 : 60} tint={isDark ? "dark" : "light"} style={[styles.headerBlur, { paddingTop: insets.top + 10, borderBottomColor: colors.glassBorder, backgroundColor: isDark ? 'rgba(15, 23, 42, 0.4)' : 'rgba(255, 255, 255, 0.5)' }]}>
+      <View style={[styles.headerContainer, { paddingTop: insets.top + 10, backgroundColor: bgMain }]}>
         <View style={styles.headerRow}>
-          <View style={{ marginRight: 12, justifyContent: 'center' }}>
-            <Image source={require('../../assets/icon.png')} style={{ width: 44, height: 44, borderRadius: 12, resizeMode: 'cover' }} />
-          </View>
           <View style={styles.headerTextContainer}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Text style={[styles.committeeTitle, { color: colors.textPrimary }]} numberOfLines={1}>{committeeDetails?.name || 'Loading...'}</Text>
-              <View style={[styles.badgeApproved, { backgroundColor: `${colors.success}26`, borderColor: `${colors.success}66` }]}>
-                <Text style={[styles.badgeText, { color: colors.success }]}>{committeeDetails?.status || 'Active'}</Text>
-              </View>
+            <Text style={[styles.committeeTitle, { color: textTitle }]} numberOfLines={1}>
+              {committeeDetails?.name || 'Ganesh Youth'}
+            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }}>
+              <Ionicons name="location-sharp" size={14} color="#3B82F6" style={{ marginRight: 2 }} />
+              <Text style={[styles.locationText, { color: textSub }]}>
+                {committeeDetails?.village || 'Peddipalem'}, {committeeDetails?.district}
+              </Text>
             </View>
-            <Text style={[styles.locationText, { color: colors.textSecondary }]}>📍 {committeeDetails?.village}, {committeeDetails?.district}</Text>
           </View>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <TouchableOpacity style={[styles.iconBtn, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]} onPress={() => router.push('/notifications')}>
-              <Ionicons name="notifications-outline" size={22} color={colors.textPrimary} />
-              <View style={[styles.notificationDot, { backgroundColor: colors.error, borderColor: colors.background }]} />
+
+          <View style={styles.headerRight}>
+            <TouchableOpacity style={styles.iconCircleBtn} onPress={() => router.push('/notifications')}>
+              <Ionicons name="notifications-outline" size={20} color="#111827" />
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.iconBtn, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]} onPress={() => router.push('/profile')}>
-              <Ionicons name="person-outline" size={22} color={colors.textPrimary} />
+            
+            <TouchableOpacity style={styles.utsavBadge} onPress={() => router.push('/profile')}>
+              <Image source={require('../../assets/icon.png')} style={{ width: 34, height: 34, borderRadius: 17, resizeMode: 'cover' }} />
             </TouchableOpacity>
           </View>
         </View>
-      </BlurView>
+      </View>
 
       <ScrollView
-        contentContainerStyle={[
-          styles.scrollContent,
-          { paddingBottom: 20, paddingTop: 10 },
-        ]}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primaryOrange} />}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 120 }]}
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#4F46E5" />}
       >
-
         {/* Net Balance Card */}
-        <LinearGradient colors={GRADIENTS.festival} style={styles.balanceCard}>
+        <LinearGradient colors={['#5B54E5', '#493DD6']} style={styles.balanceCard}>
           <Text style={styles.balanceLabel}>NET FESTIVAL BALANCE</Text>
           {loading ? (
             <ActivityIndicator color="#FFF" style={{ marginVertical: 12 }} />
@@ -108,160 +110,123 @@ export default function CommitteeDashboardScreen() {
           <View style={styles.balanceFooter}>
             <View style={styles.balanceCol}>
               <Text style={styles.balanceSubLabel}>Total Donations</Text>
-              <Text style={[styles.balanceSubVal, { color: '#FFF' }]}>₹{stats.totalDonations.toLocaleString('en-IN')}</Text>
+              <Text style={styles.balanceSubVal}>₹{stats.totalDonations.toLocaleString('en-IN')}</Text>
             </View>
             <View style={styles.divider} />
             <View style={styles.balanceCol}>
               <Text style={styles.balanceSubLabel}>Total Expenses</Text>
-              <Text style={[styles.balanceSubVal, { color: '#FFF' }]}>₹{stats.totalExpenses.toLocaleString('en-IN')}</Text>
+              <Text style={styles.balanceSubVal}>₹{stats.totalExpenses.toLocaleString('en-IN')}</Text>
             </View>
           </View>
         </LinearGradient>
 
         {/* Quick Actions Header */}
-        <Text style={[styles.sectionHeader, { color: colors.textPrimary }]}>Management Controls</Text>
+        <Text style={[styles.sectionHeader, { color: textTitle }]}>Management Controls</Text>
 
         <View style={styles.actionGrid}>
           {/* Record Donation */}
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/donations')}
-            activeOpacity={0.85}
-          >
-            <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.actionBlur, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[styles.actionIconBg, { backgroundColor: `${colors.success}26` }]}>
-                <Ionicons name="cash-outline" size={20} color={colors.success} />
-              </View>
-              <Text style={[styles.actionTitle, { color: colors.textPrimary }]}>Add Donation</Text>
-              <Text style={[styles.actionSub, { color: colors.textMuted }]}>Cash or UPI entries</Text>
-            </BlurView>
+          <TouchableOpacity style={[styles.actionCard, { backgroundColor: cardBg, borderColor: cardBorder }]} onPress={() => router.push('/donations')} activeOpacity={0.8}>
+            <View style={[styles.actionIconBg, { backgroundColor: '#E0F2F1' }]}>
+              <Ionicons name="cash" size={22} color="#00897B" />
+            </View>
+            <Text style={[styles.actionTitle, { color: textTitle }]}>Donations</Text>
+            <Text style={[styles.actionSub, { color: textSub }]}>Log cash/UPI</Text>
           </TouchableOpacity>
 
           {/* Record Expense */}
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/expenses')}
-            activeOpacity={0.85}
-          >
-            <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.actionBlur, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[styles.actionIconBg, { backgroundColor: `${colors.error}26` }]}>
-                <Ionicons name="receipt-outline" size={20} color={colors.error} />
-              </View>
-              <Text style={[styles.actionTitle, { color: colors.textPrimary }]}>Add Expense</Text>
-              <Text style={[styles.actionSub, { color: colors.textMuted }]}>Upload bill & log cost</Text>
-            </BlurView>
+          <TouchableOpacity style={[styles.actionCard, { backgroundColor: cardBg, borderColor: cardBorder }]} onPress={() => router.push('/expenses')} activeOpacity={0.8}>
+            <View style={[styles.actionIconBg, { backgroundColor: '#FFEBEE' }]}>
+              <Ionicons name="receipt" size={22} color="#E53935" />
+            </View>
+            <Text style={[styles.actionTitle, { color: textTitle }]}>Expenses</Text>
+            <Text style={[styles.actionSub, { color: textSub }]}>Upload bills</Text>
           </TouchableOpacity>
 
           {/* Manage Events */}
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/events')}
-            activeOpacity={0.85}
-          >
-            <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.actionBlur, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[styles.actionIconBg, { backgroundColor: `${colors.primaryOrange}26` }]}>
-                <Ionicons name="calendar-outline" size={20} color={colors.primaryOrange} />
-              </View>
-              <Text style={[styles.actionTitle, { color: colors.textPrimary }]}>Festival Events</Text>
-              <Text style={[styles.actionSub, { color: colors.textMuted }]}>Schedules & programs</Text>
-            </BlurView>
+          <TouchableOpacity style={[styles.actionCard, { backgroundColor: cardBg, borderColor: cardBorder }]} onPress={() => router.push('/events')} activeOpacity={0.8}>
+            <View style={[styles.actionIconBg, { backgroundColor: '#EDE7F6' }]}>
+              <Ionicons name="calendar" size={22} color="#5E35B1" />
+            </View>
+            <Text style={[styles.actionTitle, { color: textTitle }]}>Events</Text>
+            <Text style={[styles.actionSub, { color: textSub }]}>Schedules</Text>
           </TouchableOpacity>
 
           {/* Members */}
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/members')}
-            activeOpacity={0.85}
-          >
-            <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.actionBlur, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[styles.actionIconBg, { backgroundColor: `${colors.saffron}26` }]}>
-                <Ionicons name="people-outline" size={20} color={colors.saffron} />
-              </View>
-              <Text style={[styles.actionTitle, { color: colors.textPrimary }]}>Members ({stats.membersCount})</Text>
-              <Text style={[styles.actionSub, { color: colors.textMuted }]}>Role assignments</Text>
-            </BlurView>
+          <TouchableOpacity style={[styles.actionCard, { backgroundColor: cardBg, borderColor: cardBorder }]} onPress={() => router.push('/members')} activeOpacity={0.8}>
+            <View style={[styles.actionIconBg, { backgroundColor: '#E3F2FD' }]}>
+              <Ionicons name="people" size={22} color="#1E88E5" />
+            </View>
+            <Text style={[styles.actionTitle, { color: textTitle }]}>Members</Text>
+            <Text style={[styles.actionSub, { color: textSub }]}>{stats.membersCount} staff</Text>
           </TouchableOpacity>
 
           {/* Upload Reel */}
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/reels')}
-            activeOpacity={0.85}
-          >
-            <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.actionBlur, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[styles.actionIconBg, { backgroundColor: `${colors.gold}26` }]}>
-                <Ionicons name="videocam-outline" size={20} color={colors.gold} />
-              </View>
-              <Text style={[styles.actionTitle, { color: colors.textPrimary }]}>Post Reel</Text>
-              <Text style={[styles.actionSub, { color: colors.textMuted }]}>Share festival video</Text>
-            </BlurView>
+          <TouchableOpacity style={[styles.actionCard, { backgroundColor: cardBg, borderColor: cardBorder }]} onPress={() => router.push('/reels')} activeOpacity={0.8}>
+            <View style={[styles.actionIconBg, { backgroundColor: '#E1F5FE' }]}>
+              <Ionicons name="videocam" size={22} color="#039BE5" />
+            </View>
+            <Text style={[styles.actionTitle, { color: textTitle }]}>Post Reel</Text>
+            <Text style={[styles.actionSub, { color: textSub }]}>Share video</Text>
           </TouchableOpacity>
 
           {/* Financial Reports */}
-          <TouchableOpacity
-            style={styles.actionCard}
-            onPress={() => router.push('/reports')}
-            activeOpacity={0.85}
-          >
-            <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.actionBlur, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[styles.actionIconBg, { backgroundColor: isDark ? 'rgba(248, 250, 252, 0.15)' : 'rgba(0,0,0,0.1)' }]}>
-                <Ionicons name="document-text-outline" size={20} color={isDark ? colors.cream : colors.textPrimary} />
-              </View>
-              <Text style={[styles.actionTitle, { color: colors.textPrimary }]}>Reports</Text>
-              <Text style={[styles.actionSub, { color: colors.textMuted }]}>Audited PDF & summary</Text>
-            </BlurView>
+          <TouchableOpacity style={[styles.actionCard, { backgroundColor: cardBg, borderColor: cardBorder }]} onPress={() => router.push('/reports')} activeOpacity={0.8}>
+            <View style={[styles.actionIconBg, { backgroundColor: '#FFF3E0' }]}>
+              <Ionicons name="document-text" size={22} color="#FB8C00" />
+            </View>
+            <Text style={[styles.actionTitle, { color: textTitle }]}>Reports</Text>
+            <Text style={[styles.actionSub, { color: textSub }]}>Audited PDFs</Text>
           </TouchableOpacity>
         </View>
 
         {/* Today Summary */}
-        <Text style={[styles.sectionHeader, { color: colors.textPrimary }]}>Today's Summary</Text>
-        <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.summaryCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
+        <Text style={[styles.sectionHeader, { color: textTitle }]}>Today's Summary</Text>
+        <View style={[styles.summaryCard, { backgroundColor: cardBg, borderColor: cardBorder }]}>
           <View style={styles.summaryRow}>
-            <Text style={[styles.summaryText, { color: colors.textSecondary }]}>Collected Today</Text>
-            <Text style={[styles.summaryAmount, { color: colors.success }]}>+₹{stats.todayDonations.toLocaleString('en-IN')}</Text>
+            <Text style={[styles.summaryText, { color: textSub }]}>Collected Today</Text>
+            <Text style={styles.summaryAmountPlus}>+₹{stats.todayDonations.toLocaleString('en-IN')}</Text>
           </View>
-          <View style={[styles.summaryDivider, { backgroundColor: colors.glassBorder }]} />
+          <View style={[styles.summaryDivider, { backgroundColor: cardBorder }]} />
           <View style={styles.summaryRow}>
-            <Text style={[styles.summaryText, { color: colors.textSecondary }]}>Spent Today</Text>
-            <Text style={[styles.summaryAmount, { color: colors.error }]}>-₹{stats.todayExpenses.toLocaleString('en-IN')}</Text>
+            <Text style={[styles.summaryText, { color: textSub }]}>Spent Today</Text>
+            <Text style={styles.summaryAmountMinus}>-₹{stats.todayExpenses.toLocaleString('en-IN')}</Text>
           </View>
-        </BlurView>
+        </View>
       </ScrollView>
-    </LinearGradient>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { padding: 20 },
-  headerBlur: { paddingHorizontal: 20, paddingBottom: 16, borderBottomWidth: 1 },
+  headerContainer: { paddingHorizontal: 20, paddingBottom: 8 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  headerAvatarBg: { width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center', borderWidth: 1 },
-  headerTextContainer: { flex: 1, marginHorizontal: 12 },
-  committeeTitle: { fontSize: 16, fontWeight: '800', flexShrink: 1 },
-  locationText: { fontSize: 11, marginTop: 4 },
-  badgeApproved: { borderWidth: 1, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 8 },
-  badgeText: { fontSize: 9, fontWeight: '800' },
-  iconBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', borderWidth: 1 },
-  notificationDot: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: 4, borderWidth: 1 },
-  balanceCard: { borderRadius: 20, padding: 20, marginBottom: 24 },
-  balanceLabel: { fontSize: 11, fontWeight: '700', color: 'rgba(255, 255, 255, 0.8)', letterSpacing: 1 },
-  balanceAmount: { fontSize: 32, fontWeight: '900', color: '#FFF', marginVertical: 8 },
+  headerTextContainer: { flex: 1, paddingRight: 12 },
+  committeeTitle: { fontSize: 18, fontWeight: '800' },
+  locationText: { fontSize: 12, fontWeight: '500' },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  iconCircleBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#F3F4F6', justifyContent: 'center', alignItems: 'center' },
+  utsavBadge: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#FFF', justifyContent: 'center', alignItems: 'center', borderWidth: 2, borderColor: '#3B82F6', overflow: 'hidden' },
+  utsavText: { fontSize: 9, fontWeight: '800', color: '#E11D48', letterSpacing: 0.5 },
+  scrollContent: { paddingHorizontal: 20, paddingTop: 12 },
+  balanceCard: { borderRadius: 20, padding: 20, marginBottom: 20 },
+  balanceLabel: { fontSize: 10, fontWeight: '700', color: 'rgba(255, 255, 255, 0.8)', letterSpacing: 1.2 },
+  balanceAmount: { fontSize: 28, fontWeight: '800', color: '#FFF', marginVertical: 4 },
   balanceFooter: { flexDirection: 'row', marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: 'rgba(255, 255, 255, 0.2)' },
   balanceCol: { flex: 1 },
-  divider: { width: 1, backgroundColor: 'rgba(255, 255, 255, 0.2)', marginHorizontal: 12 },
+  divider: { width: 1, backgroundColor: 'rgba(255, 255, 255, 0.2)', marginHorizontal: 16 },
   balanceSubLabel: { fontSize: 10, color: 'rgba(255, 255, 255, 0.7)' },
-  balanceSubVal: { fontSize: 14, fontWeight: '700', marginTop: 2 },
-  sectionHeader: { fontSize: 14, fontWeight: '700', marginBottom: 12 },
-  actionGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 24, gap: 8 },
-  actionCard: { width: '31%', marginBottom: 8, borderRadius: 12, overflow: 'hidden', height: 120 },
-  actionBlur: { padding: 12, borderRadius: 12, borderWidth: 1, alignItems: 'center', height: '100%', justifyContent: 'flex-start' },
-  actionIconBg: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
-  actionTitle: { fontSize: 11, fontWeight: '700', textAlign: 'center' },
-  actionSub: { fontSize: 9, marginTop: 2, textAlign: 'center' },
-  summaryCard: { padding: 16, borderRadius: 16, borderWidth: 1 },
+  balanceSubVal: { fontSize: 14, fontWeight: '700', color: '#FFF', marginTop: 4 },
+  sectionHeader: { fontSize: 16, fontWeight: '700', marginBottom: 12 },
+  actionGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 20 },
+  actionCard: { width: '31%', marginBottom: 12, borderRadius: 16, padding: 14, borderWidth: 1, alignItems: 'center' },
+  actionIconBg: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  actionTitle: { fontSize: 12, fontWeight: '700', textAlign: 'center', marginBottom: 4 },
+  actionSub: { fontSize: 10, textAlign: 'center' },
+  summaryCard: { padding: 20, borderRadius: 16, borderWidth: 1 },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  summaryText: { fontSize: 12 },
-  summaryAmount: { fontSize: 14, fontWeight: '800' },
-  summaryDivider: { height: 1, marginVertical: 12 },
+  summaryText: { fontSize: 14, fontWeight: '500' },
+  summaryAmountPlus: { fontSize: 16, fontWeight: '700', color: '#10B981' },
+  summaryAmountMinus: { fontSize: 16, fontWeight: '700', color: '#EF4444' },
+  summaryDivider: { height: 1, marginVertical: 16 },
 });

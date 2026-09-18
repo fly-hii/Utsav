@@ -40,7 +40,7 @@ export default function UserRegisterScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <KeyboardAvoidingView 
         style={{ flex: 1 }} 
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -53,7 +53,7 @@ export default function UserRegisterScreen() {
 
         <View style={styles.header}>
           <Image source={require('../../assets/icon.png')} style={{ width: 100, height: 100, resizeMode: 'contain', alignSelf: 'center', marginBottom: 15 }} />
-          <Text style={[styles.title, { color: colors.gold }]}>Join Utsav</Text>
+          <Text style={[styles.title, { color: colors.accent }]}>Join Utsav</Text>
           <Text style={[styles.subtitle, { color: colors.textSecondary }]}>Discover nearby village festivals & support local temple committees</Text>
         </View>
 
@@ -111,13 +111,13 @@ export default function UserRegisterScreen() {
           </View>
 
           <TouchableOpacity style={styles.submitBtn} onPress={handleRegister} disabled={loading} activeOpacity={0.85}>
-            <LinearGradient colors={GRADIENTS.festival} style={styles.submitGradient}>
+            <LinearGradient colors={GRADIENTS.primary} style={styles.submitGradient}>
               <Text style={[styles.submitText, { color: '#FFF' }]}>{loading ? 'Creating Account...' : 'Create Account & Explore'}</Text>
             </LinearGradient>
           </TouchableOpacity>
 
           <TouchableOpacity onPress={() => router.push('/(auth)/login')} style={styles.loginLink}>
-            <Text style={[styles.loginText, { color: colors.textSecondary }]}>Already have an account? <Text style={{ color: colors.primaryOrange, fontWeight: '800' }}>Log In</Text></Text>
+            <Text style={[styles.loginText, { color: colors.textSecondary }]}>Already have an account? <Text style={{ color: colors.primary, fontWeight: '600' }}>Log In</Text></Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 24, minHeight: '100%' },
   backBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', marginBottom: 20, borderWidth: 1 },
   header: { marginBottom: 30 },
-  title: { fontSize: 32, fontWeight: '900', marginBottom: 8 },
+  title: { fontSize: 32, fontWeight: '700', marginBottom: 8 },
   subtitle: { fontSize: 13, lineHeight: 20 },
   formCard: { padding: 24, borderRadius: 24, borderWidth: 1 },
   inputGroup: { marginBottom: 16 },
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   passwordContainer: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 4, borderWidth: 1 },
   submitBtn: { marginTop: 10, borderRadius: 14, overflow: 'hidden' },
   submitGradient: { paddingVertical: 16, alignItems: 'center' },
-  submitText: { fontSize: 15, fontWeight: '800', letterSpacing: 0.5 },
+  submitText: { fontSize: 15, fontWeight: '600', letterSpacing: 0.5 },
   loginLink: { marginTop: 24, alignItems: 'center' },
   loginText: { fontSize: 13 },
 });

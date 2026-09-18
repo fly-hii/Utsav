@@ -12,8 +12,8 @@ export const generateDonationReceiptPDF = async (committeeDetails: any, donation
       <style>
         body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 40px; color: #333; }
         .receipt-container { border: 2px dashed #ccc; padding: 30px; border-radius: 10px; }
-        .header { text-align: center; border-bottom: 2px solid #FF6B35; padding-bottom: 20px; margin-bottom: 30px; }
-        .title { font-size: 26px; color: #FF6B35; font-weight: bold; margin: 0; }
+        .header { text-align: center; border-bottom: 2px solid #4F46E5; padding-bottom: 20px; margin-bottom: 30px; }
+        .title { font-size: 26px; color: #4F46E5; font-weight: bold; margin: 0; }
         .subtitle { font-size: 18px; color: #666; margin-top: 5px; letter-spacing: 2px; }
         .row { display: flex; justify-content: space-between; margin-bottom: 15px; }
         .label { font-weight: bold; color: #777; width: 150px; display: inline-block; }

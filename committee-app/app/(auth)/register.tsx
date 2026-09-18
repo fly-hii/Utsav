@@ -144,7 +144,7 @@ export default function CommitteeRegisterScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -226,12 +226,12 @@ export default function CommitteeRegisterScreen() {
                 style={[styles.input, { flex: 1, marginRight: 8, backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.05)', color: colors.textPrimary, borderColor: colors.glassBorder }]} 
               />
               <TouchableOpacity 
-                style={[styles.verifyBtn, { backgroundColor: colors.primaryOrange }, (sendingOtp || countdown > 0) && [styles.disabledBtn, { backgroundColor: colors.textMuted }]]} 
+                style={[styles.verifyBtn, { backgroundColor: colors.primary }, (sendingOtp || countdown > 0) && [styles.disabledBtn, { backgroundColor: colors.textMuted }]]} 
                 onPress={handleSendOtp}
                 disabled={sendingOtp || countdown > 0}
               >
                 {sendingOtp ? <ActivityIndicator color={colors.textPrimary} size="small" /> : (
-                  <Text style={[styles.verifyBtnText, { color: colors.cream }]}>{countdown > 0 ? `${countdown}s` : (otpSent ? 'Resend' : 'Verify')}</Text>
+                  <Text style={[styles.verifyBtnText, { color: colors.surface }]}>{countdown > 0 ? `${countdown}s` : (otpSent ? 'Resend' : 'Verify')}</Text>
                 )}
               </TouchableOpacity>
             </View>
@@ -278,7 +278,7 @@ export default function CommitteeRegisterScreen() {
           </View>
 
           <TouchableOpacity style={styles.submitBtn} onPress={handleRegisterSubmit} disabled={loading} activeOpacity={0.85}>
-            <LinearGradient colors={GRADIENTS.festival} style={styles.submitGradient}>
+            <LinearGradient colors={GRADIENTS.primary} style={styles.submitGradient}>
               {loading ? (
                 <ActivityIndicator color="#FFF" />
               ) : (
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   scrollContent: { padding: 20, paddingTop: 50, paddingBottom: 80 },
   header: { marginBottom: 20 },
-  title: { fontSize: 22, fontWeight: '800' },
+  title: { fontSize: 22, fontWeight: '600' },
   subtitle: { fontSize: 12, marginTop: 4 },
   glassCard: { borderRadius: 20, padding: 20, borderWidth: 1 },
   gpsBanner: { borderRadius: 10, padding: 10, marginBottom: 14, borderWidth: 1 },
@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   input: { borderRadius: 12, padding: 12, borderWidth: 1 },
   submitBtn: { marginTop: 12, borderRadius: 14, overflow: 'hidden' },
   submitGradient: { paddingVertical: 16, alignItems: 'center' },
-  submitText: { fontWeight: '800', fontSize: 14 },
+  submitText: { fontWeight: '600', fontSize: 14 },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',

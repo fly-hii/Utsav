@@ -92,7 +92,7 @@ export default function CommitteeReportsScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Navigation Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -115,10 +115,10 @@ export default function CommitteeReportsScreen() {
 
 
         {loading ? (
-          <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 30 }} />
+          <ActivityIndicator color={colors.primary} style={{ marginVertical: 30 }} />
         ) : (
           <>
-            <LinearGradient colors={GRADIENTS.gold} style={styles.summaryCard}>
+            <LinearGradient colors={GRADIENTS.accent} style={styles.summaryCard}>
               <Text style={styles.cardLabel}>REMAINING FESTIVAL FUND</Text>
               <Text style={styles.cardAmount}>₹{report.netBalance.toLocaleString('en-IN')}</Text>
               <View style={styles.row}>
@@ -152,17 +152,17 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.glassCard, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1, borderColor: COLORS.glassBorder },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.textPrimary },
+  title: { fontSize: 20, fontWeight: '600', color: COLORS.textPrimary },
   subtitle: { fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
   summaryCard: { borderRadius: 20, padding: 20, marginBottom: 16 },
   cardLabel: { fontSize: 11, fontWeight: '700', color: 'rgba(255, 255, 255, 0.8)', letterSpacing: 1 },
-  cardAmount: { fontSize: 32, fontWeight: '900', color: COLORS.textPrimary, marginVertical: 8 },
+  cardAmount: { fontSize: 32, fontWeight: '700', color: COLORS.textPrimary, marginVertical: 8 },
   row: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.2)' },
   subText: { fontSize: 12, fontWeight: '700', color: COLORS.textPrimary },
-  pdfBtn: { backgroundColor: 'rgba(245, 158, 11, 0.25)', borderRadius: 12, paddingVertical: 14, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: COLORS.primaryOrange, marginBottom: 24 },
-  pdfBtnText: { fontSize: 13, fontWeight: '800', color: '#FFF' },
+  pdfBtn: { backgroundColor: 'rgba(79, 70, 229, 0.15)', borderRadius: 12, paddingVertical: 14, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: COLORS.primary, marginBottom: 24 },
+  pdfBtnText: { fontSize: 13, fontWeight: '600', color: '#FFF' },
   sectionTitle: { fontSize: 14, fontWeight: '700', color: COLORS.textPrimary, marginBottom: 12 },
   catCard: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, borderRadius: 14, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 10 },
   catName: { fontSize: 13, fontWeight: '700', color: COLORS.textPrimary },
-  catAmount: { fontSize: 14, fontWeight: '800', color: COLORS.error },
+  catAmount: { fontSize: 14, fontWeight: '600', color: COLORS.error },
 });

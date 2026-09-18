@@ -91,7 +91,7 @@ export default function CommitteeLoginScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -114,13 +114,13 @@ export default function CommitteeLoginScreen() {
               style={[styles.tab, loginMethod === 'PASSWORD' && [styles.activeTab, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]]} 
               onPress={() => setLoginMethod('PASSWORD')}
             >
-              <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'PASSWORD' && [styles.activeTabText, { color: colors.primaryOrange }]]}>Password</Text>
+              <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'PASSWORD' && [styles.activeTabText, { color: colors.primary }]]}>Password</Text>
             </TouchableOpacity>
             <TouchableOpacity 
               style={[styles.tab, loginMethod === 'OTP' && [styles.activeTab, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]]} 
               onPress={() => setLoginMethod('OTP')}
             >
-              <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'OTP' && [styles.activeTabText, { color: colors.primaryOrange }]]}>OTP</Text>
+              <Text style={[styles.tabText, { color: colors.textSecondary }, loginMethod === 'OTP' && [styles.activeTabText, { color: colors.primary }]]}>OTP</Text>
             </TouchableOpacity>
           </View>
 
@@ -169,7 +169,7 @@ export default function CommitteeLoginScreen() {
                   </View>
                 </View>
                 <TouchableOpacity style={styles.forgotBtn} onPress={() => router.push('/(auth)/forgot-password')}>
-                  <Text style={[styles.forgotText, { color: colors.primaryOrange }]}>Forgot Password?</Text>
+                  <Text style={[styles.forgotText, { color: colors.primary }]}>Forgot Password?</Text>
                 </TouchableOpacity>
               </>
             ) : (
@@ -204,7 +204,7 @@ export default function CommitteeLoginScreen() {
                     onPress={handleSendOtp}
                     disabled={countdown > 0 || loading}
                   >
-                    <Text style={[styles.resendText, { color: colors.primaryOrange }, countdown > 0 && { color: colors.textSecondary }]}>
+                    <Text style={[styles.resendText, { color: colors.primary }, countdown > 0 && { color: colors.textSecondary }]}>
                       {countdown > 0 ? `Resend OTP in ${countdown}s` : 'Resend OTP'}
                     </Text>
                   </TouchableOpacity>
@@ -214,7 +214,7 @@ export default function CommitteeLoginScreen() {
 
             {(loginMethod === 'PASSWORD' || otpSent) && (
               <TouchableOpacity onPress={handleLogin} disabled={loading} activeOpacity={0.85}>
-                <LinearGradient colors={GRADIENTS.festival} style={styles.btn}>
+                <LinearGradient colors={GRADIENTS.primary} style={styles.btn}>
                   {loading ? (
                     <ActivityIndicator color="#FFF" />
                   ) : (
@@ -230,7 +230,7 @@ export default function CommitteeLoginScreen() {
             style={styles.registerLink}
           >
             <Text style={[styles.registerText, { color: colors.textSecondary }]}>
-              New Committee? <Text style={{ color: colors.saffron, fontWeight: '700' }}>Register Village Committee</Text>
+              New Committee? <Text style={{ color: colors.accent, fontWeight: '700' }}>Register Village Committee</Text>
             </Text>
           </TouchableOpacity>
         </ScrollView>
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 16,
   },
-  title: { fontSize: 24, fontWeight: '800' },
+  title: { fontSize: 24, fontWeight: '600' },
   subtitle: { fontSize: 12, marginTop: 4, textAlign: 'center' },
   glassCard: {
     padding: 24,
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   btnSec: { borderRadius: 12, paddingVertical: 14, alignItems: 'center', borderWidth: 1, marginBottom: 15 },
   btnSecText: { fontSize: 15, fontWeight: '700' },
   disabled: { opacity: 0.5 },
-  otpInputStyle: { fontSize: 22, letterSpacing: 6, fontWeight: '800' },
+  otpInputStyle: { fontSize: 22, letterSpacing: 6, fontWeight: '600' },
   resendBtn: { alignItems: 'center', marginBottom: 15 },
   resendText: { fontSize: 13, fontWeight: '700' },
 });

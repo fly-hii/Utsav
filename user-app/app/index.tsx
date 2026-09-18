@@ -26,13 +26,13 @@ export default function SplashScreen() {
   }, []);
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <Image 
         source={require('../assets/icon.png')} 
         style={{ width: 120, height: 120, resizeMode: 'contain', marginBottom: 20 }} 
       />
 
-      <Text style={[styles.subtitle, { color: colors.gold }]}>
+      <Text style={[styles.subtitle, { color: colors.accent }]}>
         Discover Village Festivals & Connect
       </Text>
     </LinearGradient>
@@ -50,6 +50,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 20,
   },
-  title: { fontSize: 36, fontWeight: '800', letterSpacing: 1.5 },
+  title: { fontSize: 36, fontWeight: '600', letterSpacing: 1.5 },
   subtitle: { fontSize: 14, marginTop: 8, fontWeight: '500' },
 });

@@ -75,7 +75,7 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
         <View style={styles.content}>
           <TouchableOpacity style={[styles.backButton, { backgroundColor: colors.glassCard }]} onPress={() => step === 2 ? setStep(1) : router.back()}>
@@ -113,8 +113,8 @@ export default function ForgotPasswordScreen() {
                   onPress={handleSendOtp} 
                   disabled={loading}
                 >
-                  <LinearGradient colors={GRADIENTS.gold} style={styles.buttonGradient}>
-                    {loading ? <ActivityIndicator color={colors.textPrimary} /> : <Text style={[styles.buttonText, { color: colors.cream }]}>Get OTP</Text>}
+                  <LinearGradient colors={GRADIENTS.accent} style={styles.buttonGradient}>
+                    {loading ? <ActivityIndicator color={colors.textPrimary} /> : <Text style={[styles.buttonText, { color: colors.surface }]}>Get OTP</Text>}
                   </LinearGradient>
                 </TouchableOpacity>
               </>
@@ -156,7 +156,7 @@ export default function ForgotPasswordScreen() {
                   onPress={handleResetPassword} 
                   disabled={loading}
                 >
-                  <LinearGradient colors={GRADIENTS.festival} style={styles.buttonGradient}>
+                  <LinearGradient colors={GRADIENTS.primary} style={styles.buttonGradient}>
                     {loading ? (
                       <ActivityIndicator color="#FFF" />
                     ) : (
@@ -170,7 +170,7 @@ export default function ForgotPasswordScreen() {
                   onPress={handleSendOtp} 
                   disabled={countdown > 0 || loading}
                 >
-                  <Text style={[styles.resendText, { color: colors.primaryOrange }, countdown > 0 && { color: colors.textSecondary }]}>
+                  <Text style={[styles.resendText, { color: colors.primary }, countdown > 0 && { color: colors.textSecondary }]}>
                     {countdown > 0 ? `Resend OTP in ${countdown}s` : 'Resend OTP'}
                   </Text>
                 </TouchableOpacity>
@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   content: { flex: 1, padding: 24, justifyContent: 'center' },
   backButton: { position: 'absolute', top: 60, left: 20, zIndex: 10, width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center' },
   header: { marginBottom: 30, marginTop: 40 },
-  title: { fontSize: 32, fontWeight: '900', marginBottom: 8 },
+  title: { fontSize: 32, fontWeight: '700', marginBottom: 8 },
   subtitle: { fontSize: 14, lineHeight: 20 },
   formContainer: { borderRadius: 24, padding: 24, borderWidth: 1 },
   inputGroup: { marginBottom: 20 },
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   primaryButton: { borderRadius: 12, overflow: 'hidden', marginTop: 10 },
   buttonDisabled: { opacity: 0.7 },
   buttonGradient: { height: 56, justifyContent: 'center', alignItems: 'center' },
-  buttonText: { fontSize: 16, fontWeight: '800', letterSpacing: 1 },
+  buttonText: { fontSize: 16, fontWeight: '600', letterSpacing: 1 },
   resendBtn: { marginTop: 20, alignItems: 'center' },
   resendText: { fontSize: 14, fontWeight: '700' },
 });

@@ -61,7 +61,7 @@ export default function NotificationsScreen() {
       <TouchableOpacity onPress={() => markAsRead(item.id, item.isRead)} activeOpacity={0.8}>
         <BlurView intensity={20} tint="dark" style={[styles.card, isUnread && styles.unreadCard]}>
           <View style={styles.iconContainer}>
-            <Ionicons name={isUnread ? 'notifications' : 'notifications-outline'} size={24} color={isUnread ? COLORS.primaryOrange : COLORS.textMuted} />
+            <Ionicons name={isUnread ? 'notifications' : 'notifications-outline'} size={24} color={isUnread ? COLORS.primary : COLORS.textMuted} />
           </View>
           <View style={styles.contentContainer}>
             <Text style={[styles.title, isUnread && styles.unreadText]}>{item.title}</Text>
@@ -84,7 +84,7 @@ export default function NotificationsScreen() {
           headerTintColor: '#FFF',
           headerRight: () => (
             <TouchableOpacity onPress={markAllAsRead} style={{ marginRight: 15 }}>
-              <Ionicons name="checkmark-done-circle-outline" size={24} color={COLORS.primaryOrange} />
+              <Ionicons name="checkmark-done-circle-outline" size={24} color={COLORS.primary} />
             </TouchableOpacity>
           ),
         }}
@@ -92,14 +92,14 @@ export default function NotificationsScreen() {
       
       <View style={[styles.listContainer, { paddingTop: insets.top + 50 }]}>
         {loading ? (
-          <ActivityIndicator size="large" color={COLORS.primaryOrange} style={{ marginTop: 50 }} />
+          <ActivityIndicator size="large" color={COLORS.primary} style={{ marginTop: 50 }} />
         ) : (
           <FlatList
             data={notifications}
             keyExtractor={(item) => item.id}
             renderItem={renderItem}
             contentContainerStyle={{ padding: 15, paddingBottom: insets.bottom + 20 }}
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={COLORS.primaryOrange} />}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={COLORS.primary} />}
             ListEmptyComponent={() => (
               <View style={styles.emptyContainer}>
                 <Ionicons name="notifications-off-outline" size={64} color={COLORS.textMuted} />
@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   unreadCard: {
-    borderColor: 'rgba(255, 107, 53, 0.3)',
-    backgroundColor: 'rgba(255, 107, 53, 0.05)',
+    borderColor: 'rgba(79, 70, 229, 0.3)',
+    backgroundColor: 'rgba(79, 70, 229, 0.05)',
   },
   iconContainer: {
     marginRight: 15,
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   unreadText: {
-    color: COLORS.primaryOrange,
+    color: COLORS.primary,
   },
   body: {
     color: COLORS.textSecondary,

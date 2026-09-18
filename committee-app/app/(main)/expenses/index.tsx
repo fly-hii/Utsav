@@ -119,7 +119,7 @@ export default function RecordExpenseScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Navigation Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -149,20 +149,20 @@ export default function RecordExpenseScreen() {
 
           {/* Collapsible Form Header */}
           <TouchableOpacity
-            style={[styles.formToggle, { backgroundColor: `${colors.primaryOrange}1A`, borderColor: `${colors.primaryOrange}4D` }]}
+            style={[styles.formToggle, { backgroundColor: `${colors.primary}1A`, borderColor: `${colors.primary}4D` }]}
             onPress={toggleForm}
             activeOpacity={0.8}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Ionicons name="add-circle-outline" size={20} color={colors.primaryOrange} style={{ marginRight: 8 }} />
-              <Text style={[styles.formToggleText, { color: colors.primaryOrange }]}>
+              <Ionicons name="add-circle-outline" size={20} color={colors.primary} style={{ marginRight: 8 }} />
+              <Text style={[styles.formToggleText, { color: colors.primary }]}>
                 {formExpanded ? 'Collapse Form' : 'Add New Expense'}
               </Text>
             </View>
             <Ionicons
               name={formExpanded ? 'chevron-up' : 'chevron-down'}
               size={20}
-              color={colors.primaryOrange}
+              color={colors.primary}
             />
           </TouchableOpacity>
 
@@ -177,9 +177,9 @@ export default function RecordExpenseScreen() {
                   <TouchableOpacity
                     key={cat}
                     onPress={() => setCategory(cat)}
-                    style={[styles.catChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, category === cat && [styles.catChipActive, { backgroundColor: 'rgba(245, 158, 11, 0.25)', borderColor: colors.primaryOrange }]]}
+                    style={[styles.catChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, category === cat && [styles.catChipActive, { backgroundColor: 'rgba(245, 158, 11, 0.25)', borderColor: colors.primary }]]}
                   >
-                    <Text style={[styles.catText, { color: colors.textSecondary }, category === cat && [styles.catTextActive, { color: colors.primaryOrange }]]}>{cat}</Text>
+                    <Text style={[styles.catText, { color: colors.textSecondary }, category === cat && [styles.catTextActive, { color: colors.primary }]]}>{cat}</Text>
                   </TouchableOpacity>
                 ))}
               </ScrollView>
@@ -238,7 +238,7 @@ export default function RecordExpenseScreen() {
                   </View>
                 ) : (
                   <>
-                    <Ionicons name="camera-outline" size={22} color={colors.primaryOrange} />
+                    <Ionicons name="camera-outline" size={22} color={colors.primary} />
                     <Text style={[styles.uploadText, { color: colors.textSecondary }]}>
                       Upload Bill Photo / Scan
                     </Text>
@@ -248,7 +248,7 @@ export default function RecordExpenseScreen() {
             </View>
 
             <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit} disabled={submitting} activeOpacity={0.85}>
-              <LinearGradient colors={GRADIENTS.festival} style={styles.submitGradient}>
+              <LinearGradient colors={GRADIENTS.primary} style={styles.submitGradient}>
                 {submitting ? (
                   <ActivityIndicator color="#FFF" />
                 ) : (
@@ -265,7 +265,7 @@ export default function RecordExpenseScreen() {
           {/* Internal Itemized Expense Ledger */}
           <Text style={[styles.sectionHeader, { color: colors.textPrimary }]}>Internal Itemized Expense Ledger ({recordedExpenses.length})</Text>
           {loading ? (
-            <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 14 }} />
+            <ActivityIndicator color={colors.primary} style={{ marginVertical: 14 }} />
           ) : recordedExpenses.length === 0 ? (
             <BlurView intensity={isDark ? 15 : 30} tint={isDark ? "dark" : "light"} style={[styles.ledgerCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard, alignItems: 'center', padding: 30 }]}>
               <Ionicons name="receipt-outline" size={48} color={colors.textMuted} style={{ marginBottom: 12 }} />
@@ -289,8 +289,8 @@ export default function RecordExpenseScreen() {
                   onPress={() => setViewingBillProof(exp)}
                   activeOpacity={0.8}
                 >
-                  <Ionicons name="image-outline" size={14} color={colors.primaryOrange} style={{ marginRight: 4 }} />
-                  <Text style={[styles.viewProofText, { color: colors.primaryOrange }]}>View Verified Vendor Bill Receipt Proof 🧾</Text>
+                  <Ionicons name="image-outline" size={14} color={colors.primary} style={{ marginRight: 4 }} />
+                  <Text style={[styles.viewProofText, { color: colors.primary }]}>View Verified Vendor Bill Receipt Proof 🧾</Text>
                 </TouchableOpacity>
               </BlurView>
             ))
@@ -319,7 +319,7 @@ export default function RecordExpenseScreen() {
                 <Text style={{ color: colors.textPrimary, fontSize: 15, fontWeight: '700' }}>
                   {viewingBillProof?.vendor || 'Local Vendor'}
                 </Text>
-                <Text style={{ color: colors.error, fontSize: 16, fontWeight: '800' }}>
+                <Text style={{ color: colors.error, fontSize: 16, fontWeight: '600' }}>
                   -₹{(viewingBillProof?.amount || 0).toLocaleString('en-IN')}
                 </Text>
               </View>
@@ -359,40 +359,40 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.glassCard, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1, borderColor: COLORS.glassBorder },
-  title: { fontSize: 18, fontWeight: '800', color: COLORS.textPrimary },
+  title: { fontSize: 18, fontWeight: '600', color: COLORS.textPrimary },
   subtitle: { fontSize: 11, color: COLORS.textSecondary, marginTop: 2 },
   formToggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 },
   formToggleText: { fontSize: 13, fontWeight: '700' },
   glassCard: { borderRadius: 20, padding: 20, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 24 },
-  formHeading: { fontSize: 14, fontWeight: '800', color: COLORS.textPrimary, marginBottom: 14 },
+  formHeading: { fontSize: 14, fontWeight: '600', color: COLORS.textPrimary, marginBottom: 14 },
   group: { marginBottom: 16 },
   label: { fontSize: 12, fontWeight: '700', color: COLORS.textSecondary, marginBottom: 6 },
   input: { backgroundColor: COLORS.glassCard, borderRadius: 12, padding: 14, color: COLORS.textPrimary, borderWidth: 1, borderColor: COLORS.glassBorder },
   catScroll: { flexDirection: 'row', paddingVertical: 4 },
   catChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, backgroundColor: COLORS.glassCard, marginRight: 8, borderWidth: 1, borderColor: COLORS.glassBorder },
-  catChipActive: { backgroundColor: 'rgba(245, 158, 11, 0.25)', borderColor: COLORS.primaryOrange },
+  catChipActive: { backgroundColor: 'rgba(79, 70, 229, 0.15)', borderColor: COLORS.primary },
   catText: { fontSize: 11, fontWeight: '700', color: COLORS.textSecondary },
-  catTextActive: { color: COLORS.primaryOrange },
+  catTextActive: { color: COLORS.primary },
   uploadBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.glassCard, borderRadius: 12, padding: 14, borderWidth: 1, borderColor: COLORS.glassBorder, borderStyle: 'dashed' },
   uploadText: { fontSize: 12, fontWeight: '700', color: COLORS.textSecondary, marginLeft: 8 },
   submitBtn: { marginTop: 12, borderRadius: 14, overflow: 'hidden' },
   submitGradient: { paddingVertical: 16, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  submitText: { color: COLORS.textPrimary, fontWeight: '800', fontSize: 14 },
-  sectionHeader: { fontSize: 14, fontWeight: '800', color: COLORS.textPrimary, marginBottom: 12 },
+  submitText: { color: COLORS.textPrimary, fontWeight: '600', fontSize: 14 },
+  sectionHeader: { fontSize: 14, fontWeight: '600', color: COLORS.textPrimary, marginBottom: 12 },
   ledgerCard: { borderRadius: 16, padding: 16, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 12 },
   ledgerHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
   catBadge: { backgroundColor: 'rgba(225, 29, 72, 0.15)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(225, 29, 72, 0.3)' },
-  catBadgeText: { fontSize: 10, fontWeight: '800', color: COLORS.error },
-  ledgerAmount: { fontSize: 16, fontWeight: '800', color: COLORS.error },
+  catBadgeText: { fontSize: 10, fontWeight: '600', color: COLORS.error },
+  ledgerAmount: { fontSize: 16, fontWeight: '600', color: COLORS.error },
   vendorName: { fontSize: 14, fontWeight: '700', color: COLORS.textPrimary },
   loggedByText: { fontSize: 11, color: COLORS.textMuted, marginTop: 4 },
-  viewProofBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(245, 158, 11, 0.15)', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderBottomWidth: 1, borderColor: 'rgba(245, 158, 11, 0.3)' },
-  viewProofText: { fontSize: 11, fontWeight: '700', color: COLORS.primaryOrange },
+  viewProofBtn: { marginTop: 12, flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(79, 70, 229, 0.15)', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderBottomWidth: 1, borderColor: 'rgba(79, 70, 229, 0.3)' },
+  viewProofText: { fontSize: 11, fontWeight: '700', color: COLORS.primary },
   // Bill Proof Modal Styles
   modalOverlay: { flex: 1, backgroundColor: 'rgba(10, 10, 15, 0.95)', justifyContent: 'center', alignItems: 'center', padding: 20 },
   modalContent: { width: '100%', maxHeight: '85%', backgroundColor: COLORS.glassCard, borderRadius: 24, padding: 20, borderWidth: 1, borderColor: COLORS.glassBorder },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  modalTitle: { fontSize: 16, fontWeight: '800', color: COLORS.textPrimary },
+  modalTitle: { fontSize: 16, fontWeight: '600', color: COLORS.textPrimary },
   modalVendorInfo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
   noBillPlaceholder: { alignItems: 'center', justifyContent: 'center', padding: 40, borderWidth: 1, borderColor: COLORS.glassBorder, borderRadius: 16, borderStyle: 'dashed' },
 });

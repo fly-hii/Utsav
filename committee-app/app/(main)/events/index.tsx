@@ -100,7 +100,7 @@ export default function ManageEventsScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Navigation Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -130,20 +130,20 @@ export default function ManageEventsScreen() {
 
           {/* Collapsible Form Header */}
           <TouchableOpacity
-            style={[styles.formToggle, { backgroundColor: `${colors.primaryOrange}1A`, borderColor: `${colors.primaryOrange}4D`, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 }]}
+            style={[styles.formToggle, { backgroundColor: `${colors.primary}1A`, borderColor: `${colors.primary}4D`, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 }]}
             onPress={toggleForm}
             activeOpacity={0.8}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Ionicons name="calendar-outline" size={20} color={colors.primaryOrange} style={{ marginRight: 8 }} />
-              <Text style={[{ fontSize: 13, fontWeight: '700' }, { color: colors.primaryOrange }]}>
+              <Ionicons name="calendar-outline" size={20} color={colors.primary} style={{ marginRight: 8 }} />
+              <Text style={[{ fontSize: 13, fontWeight: '700' }, { color: colors.primary }]}>
                 {formExpanded ? 'Collapse Form' : 'Add New Event'}
               </Text>
             </View>
             <Ionicons
               name={formExpanded ? 'chevron-up' : 'chevron-down'}
               size={20}
-              color={colors.primaryOrange}
+              color={colors.primary}
             />
           </TouchableOpacity>
 
@@ -161,11 +161,11 @@ export default function ManageEventsScreen() {
               <View style={[styles.group, { flex: 1 }]}>
                 <Text style={[styles.label, { color: colors.textSecondary }]}>Date * 📅</Text>
                 <TouchableOpacity
-                  style={[styles.datePickerBtn, { backgroundColor: colors.glassCard, borderColor: colors.primaryOrange }]}
+                  style={[styles.datePickerBtn, { backgroundColor: colors.glassCard, borderColor: colors.primary }]}
                   onPress={() => setShowDatePicker(!showDatePicker)}
                   activeOpacity={0.8}
                 >
-                  <Ionicons name="calendar-outline" size={18} color={colors.primaryOrange} style={{ marginRight: 8 }} />
+                  <Ionicons name="calendar-outline" size={18} color={colors.primary} style={{ marginRight: 8 }} />
                   <Text style={[styles.datePickerText, { color: colors.textPrimary }]}>{formatDisplayDate(selectedDate)}</Text>
                 </TouchableOpacity>
               </View>
@@ -190,7 +190,7 @@ export default function ManageEventsScreen() {
                 />
                 {Platform.OS === 'ios' && (
                   <TouchableOpacity
-                    style={[styles.doneDateBtn, { backgroundColor: colors.primaryOrange }]}
+                    style={[styles.doneDateBtn, { backgroundColor: colors.primary }]}
                     onPress={() => setShowDatePicker(false)}
                     activeOpacity={0.8}
                   >
@@ -206,7 +206,7 @@ export default function ManageEventsScreen() {
             </View>
 
             <TouchableOpacity style={styles.addBtn} onPress={handleAddEvent} disabled={submitting} activeOpacity={0.85}>
-              <LinearGradient colors={GRADIENTS.festival} style={styles.addGradient}>
+              <LinearGradient colors={GRADIENTS.primary} style={styles.addGradient}>
                 {submitting ? (
                   <ActivityIndicator color="#FFF" />
                 ) : (
@@ -223,7 +223,7 @@ export default function ManageEventsScreen() {
           {/* Existing Scheduled Events */}
           <Text style={[styles.sectionHeader, { color: colors.textPrimary }]}>Scheduled Programs ({events.length})</Text>
           {loading ? (
-            <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 14 }} />
+            <ActivityIndicator color={colors.primary} style={{ marginVertical: 14 }} />
           ) : events.length === 0 ? (
             <BlurView intensity={isDark ? 15 : 30} tint={isDark ? "dark" : "light"} style={[styles.eventItem, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard, alignItems: 'center', padding: 30 }]}>
               <Ionicons name="calendar-outline" size={48} color={colors.textMuted} style={{ marginBottom: 12 }} />
@@ -234,11 +234,11 @@ export default function ManageEventsScreen() {
             events.map((ev: any) => (
               <BlurView key={ev.id} intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.eventItem, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
                 <View style={styles.eventLeft}>
-                  <Ionicons name="calendar-outline" size={24} color={colors.primaryOrange} />
+                  <Ionicons name="calendar-outline" size={24} color={colors.primary} />
                   <View style={{ marginLeft: 12 }}>
                     <Text style={[styles.eventName, { color: colors.textPrimary }]}>{ev.name}</Text>
                     <Text style={[styles.eventSub, { color: colors.textSecondary }]}>{ev.venue || 'Temple Premises'} • {ev.time || '09:00 AM'}</Text>
-                    <Text style={[styles.eventDate, { color: colors.gold }]}>📆 {ev.date ? new Date(ev.date).toLocaleDateString() : 'Upcoming'}</Text>
+                    <Text style={[styles.eventDate, { color: colors.accent }]}>📆 {ev.date ? new Date(ev.date).toLocaleDateString() : 'Upcoming'}</Text>
                   </View>
                 </View>
               </BlurView>
@@ -255,11 +255,11 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.glassCard, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1, borderColor: COLORS.glassBorder },
-  title: { fontSize: 20, fontWeight: '800', color: COLORS.textPrimary },
+  title: { fontSize: 20, fontWeight: '600', color: COLORS.textPrimary },
   subtitle: { fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
   formToggle: { padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 },
   glassCard: { borderRadius: 20, padding: 20, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 24 },
-  formHeading: { fontSize: 14, fontWeight: '800', color: COLORS.textPrimary, marginBottom: 14 },
+  formHeading: { fontSize: 14, fontWeight: '600', color: COLORS.textPrimary, marginBottom: 14 },
   group: { marginBottom: 14 },
   row: { flexDirection: 'row', gap: 12 },
   label: { fontSize: 11, fontWeight: '700', color: COLORS.textSecondary, marginBottom: 4 },
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 12,
     borderWidth: 1,
-    borderColor: COLORS.primaryOrange,
+    borderColor: COLORS.primary,
   },
   datePickerText: {
     color: COLORS.textPrimary,
@@ -290,7 +290,7 @@ const styles = StyleSheet.create({
   },
   doneDateBtn: {
     marginTop: 8,
-    backgroundColor: COLORS.primaryOrange,
+    backgroundColor: COLORS.primary,
     paddingHorizontal: 24,
     paddingVertical: 8,
     borderRadius: 8,
@@ -302,11 +302,11 @@ const styles = StyleSheet.create({
   },
   addBtn: { marginTop: 6, borderRadius: 14, overflow: 'hidden' },
   addGradient: { paddingVertical: 14, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  addText: { color: COLORS.textPrimary, fontWeight: '800', fontSize: 13 },
-  sectionHeader: { fontSize: 14, fontWeight: '800', color: COLORS.textPrimary, marginBottom: 12 },
+  addText: { color: COLORS.textPrimary, fontWeight: '600', fontSize: 13 },
+  sectionHeader: { fontSize: 14, fontWeight: '600', color: COLORS.textPrimary, marginBottom: 12 },
   eventItem: { borderRadius: 14, padding: 14, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 10 },
   eventLeft: { flexDirection: 'row', alignItems: 'center' },
   eventName: { fontSize: 14, fontWeight: '700', color: COLORS.textPrimary },
   eventSub: { fontSize: 11, color: COLORS.textSecondary, marginTop: 2 },
-  eventDate: { fontSize: 10, color: COLORS.gold, marginTop: 4, fontWeight: '700' },
+  eventDate: { fontSize: 10, color: COLORS.accent, marginTop: 4, fontWeight: '700' },
 });

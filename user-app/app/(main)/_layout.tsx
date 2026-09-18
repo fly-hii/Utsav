@@ -23,10 +23,9 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   return (
     <View style={[
       styles.tabBarWrapper, 
-      { paddingBottom: Math.max(insets.bottom, 6), backgroundColor: isDark ? '#0A0A0F' : '#F8FAFC' },
-      isReels && { position: 'absolute', bottom: 0, left: 0, right: 0, backgroundColor: 'transparent' }
+      { paddingBottom: Math.max(insets.bottom, 6), backgroundColor: isDark ? '#0A0A0F' : '#F8FAFC' }
     ]}>
-      <View style={[styles.tabBarContainer, { backgroundColor: isReels ? 'rgba(0,0,0,0.4)' : colors.glassCard, borderColor: isReels ? 'rgba(255,255,255,0.1)' : colors.glassBorder }]}>
+      <View style={[styles.tabBarContainer, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
         {state.routes.map((route, index) => {
           const config = TAB_CONFIG[route.name];
           if (!config) return null;
@@ -44,14 +43,14 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
               key={route.key}
               onPress={onPress}
               activeOpacity={0.7}
-              style={[styles.tabItem, isFocused && { backgroundColor: `${colors.gold}26` }]} // 15% opacity
+              style={[styles.tabItem, isFocused && { backgroundColor: `${colors.accent}26` }]} // 15% opacity
             >
               <Ionicons
                 name={isFocused ? config.iconActive as any : config.iconInactive as any}
                 size={20}
-                color={isFocused ? colors.gold : colors.textMuted}
+                color={isFocused ? colors.accent : colors.textMuted}
               />
-              <Text style={[styles.tabLabel, { color: colors.textSecondary }, isFocused && { color: colors.gold, fontWeight: '700' }]}>
+              <Text style={[styles.tabLabel, { color: colors.textSecondary }, isFocused && { color: colors.accent, fontWeight: '700' }]}>
                 {config.label}
               </Text>
             </TouchableOpacity>

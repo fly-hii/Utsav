@@ -83,7 +83,7 @@ export default function MembersScreen() {
   };
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Navigation Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -113,20 +113,20 @@ export default function MembersScreen() {
 
         {/* Collapsible Form Header */}
         <TouchableOpacity
-          style={[styles.formToggle, { backgroundColor: `${colors.primaryOrange}1A`, borderColor: `${colors.primaryOrange}4D`, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 }]}
+          style={[styles.formToggle, { backgroundColor: `${colors.primary}1A`, borderColor: `${colors.primary}4D`, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 }]}
           onPress={toggleForm}
           activeOpacity={0.8}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Ionicons name="person-add-outline" size={20} color={colors.primaryOrange} style={{ marginRight: 8 }} />
-            <Text style={[{ fontSize: 13, fontWeight: '700' }, { color: colors.primaryOrange }]}>
+            <Ionicons name="person-add-outline" size={20} color={colors.primary} style={{ marginRight: 8 }} />
+            <Text style={[{ fontSize: 13, fontWeight: '700' }, { color: colors.primary }]}>
               {formExpanded ? 'Collapse Form' : 'Add New Member'}
             </Text>
           </View>
           <Ionicons
             name={formExpanded ? 'chevron-up' : 'chevron-down'}
             size={20}
-            color={colors.primaryOrange}
+            color={colors.primary}
           />
         </TouchableOpacity>
 
@@ -149,7 +149,7 @@ export default function MembersScreen() {
             <Text style={[styles.label, { color: colors.textSecondary }]}>Member Role</Text>
             <View style={styles.roleRow}>
               {(['MEMBER', 'ADMIN'] as const).map((r) => (
-                <TouchableOpacity key={r} onPress={() => setRole(r)} style={[styles.roleChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, role === r && [styles.roleChipActive, { backgroundColor: colors.primaryOrange, borderColor: colors.primaryOrange }]]}>
+                <TouchableOpacity key={r} onPress={() => setRole(r)} style={[styles.roleChip, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }, role === r && [styles.roleChipActive, { backgroundColor: colors.primary, borderColor: colors.primary }]]}>
                   <Text style={[styles.roleChipText, { color: colors.textSecondary }, role === r && styles.roleChipTextActive]}>{r}</Text>
                 </TouchableOpacity>
               ))}
@@ -157,7 +157,7 @@ export default function MembersScreen() {
           </View>
 
           <TouchableOpacity onPress={handleAddMember} disabled={submitting} activeOpacity={0.85}>
-            <LinearGradient colors={GRADIENTS.festival} style={styles.btn}>
+            <LinearGradient colors={GRADIENTS.primary} style={styles.btn}>
               {submitting ? (
                 <ActivityIndicator color="#FFF" />
               ) : (
@@ -174,7 +174,7 @@ export default function MembersScreen() {
         {/* Active Members List */}
         <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>Active Officers & Members ({membersList.length})</Text>
         {loading ? (
-          <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 14 }} />
+          <ActivityIndicator color={colors.primary} style={{ marginVertical: 14 }} />
         ) : membersList.length === 0 ? (
           <BlurView intensity={isDark ? 15 : 30} tint={isDark ? "dark" : "light"} style={[styles.memberCard, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard, flexDirection: 'column', alignItems: 'center', padding: 30 }]}>
             <Ionicons name="people-outline" size={48} color={colors.textMuted} style={{ marginBottom: 12 }} />
@@ -191,8 +191,8 @@ export default function MembersScreen() {
                 <Text style={[styles.memberName, { color: colors.textPrimary }]}>{m.user?.name || m.name || 'Committee Officer'}</Text>
                 <Text style={[styles.memberPhone, { color: colors.textSecondary }]}>📞 {m.user?.phone || m.phone || '9876543210'}</Text>
               </View>
-              <View style={[styles.roleBadge, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }, m.role === 'ADMIN' && { backgroundColor: 'rgba(255, 107, 53, 0.2)', borderColor: colors.primaryOrange }]}>
-                <Text style={[styles.roleBadgeText, { color: colors.textSecondary }, m.role === 'ADMIN' && { color: colors.primaryOrange }]}>{m.role || 'MEMBER'}</Text>
+              <View style={[styles.roleBadge, { borderColor: colors.glassBorder, backgroundColor: colors.glassCard }, m.role === 'ADMIN' && { backgroundColor: 'rgba(79, 70, 229, 0.2)', borderColor: colors.primary }]}>
+                <Text style={[styles.roleBadgeText, { color: colors.textSecondary }, m.role === 'ADMIN' && { color: colors.primary }]}>{m.role || 'MEMBER'}</Text>
               </View>
             </BlurView>
           ))
@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: COLORS.glassCard, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1, borderColor: COLORS.glassBorder },
-  title: { fontSize: 18, fontWeight: '800', color: COLORS.textPrimary },
+  title: { fontSize: 18, fontWeight: '600', color: COLORS.textPrimary },
   subtitle: { fontSize: 11, color: COLORS.textSecondary, marginTop: 2 },
   formToggle: { padding: 14, borderRadius: 12, borderWidth: 1, marginBottom: 20 },
   glassCard: { padding: 20, borderRadius: 20, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 24 },
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   input: { backgroundColor: COLORS.glassCard, borderWidth: 1, borderColor: COLORS.glassBorder, borderRadius: 12, padding: 12, color: COLORS.textPrimary, fontSize: 13 },
   roleRow: { flexDirection: 'row', gap: 10 },
   roleChip: { flex: 1, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: COLORS.glassBorder, alignItems: 'center', backgroundColor: COLORS.glassCard },
-  roleChipActive: { backgroundColor: COLORS.primaryOrange, borderColor: COLORS.primaryOrange },
+  roleChipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   roleChipText: { fontSize: 12, fontWeight: '600', color: COLORS.textSecondary },
   roleChipTextActive: { color: '#FFF' },
   btn: { padding: 14, borderRadius: 12, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 10 },
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 14, fontWeight: '700', color: COLORS.textPrimary, marginBottom: 12 },
   memberCard: { flexDirection: 'row', alignItems: 'center', padding: 14, borderRadius: 16, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard, marginBottom: 10 },
   memberAvatar: { width: 40, height: 40, borderRadius: 14, backgroundColor: 'rgba(245, 158, 11, 0.2)', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  avatarText: { fontSize: 16, fontWeight: '800', color: COLORS.primaryOrange },
+  avatarText: { fontSize: 16, fontWeight: '600', color: COLORS.primary },
   memberName: { fontSize: 14, fontWeight: '700', color: COLORS.textPrimary },
   memberPhone: { fontSize: 11, color: COLORS.textSecondary, marginTop: 2 },
   roleBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, borderWidth: 1, borderColor: COLORS.glassBorder, backgroundColor: COLORS.glassCard },

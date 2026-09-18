@@ -182,7 +182,7 @@ export default function CommitteeProfileScreen() {
   );
 
   return (
-    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.lightDark} style={styles.container}>
+    <LinearGradient colors={isDark ? GRADIENTS.dark : GRADIENTS.light} style={styles.container}>
       {/* Navigation Header */}
       <View style={{ paddingTop: insets.top + 16, paddingHorizontal: 20, paddingBottom: 10 }}>
         <View style={styles.headerRow}>
@@ -212,22 +212,22 @@ export default function CommitteeProfileScreen() {
 
 
           {loading ? (
-            <ActivityIndicator color={colors.primaryOrange} style={{ marginVertical: 30 }} />
+            <ActivityIndicator color={colors.primary} style={{ marginVertical: 30 }} />
           ) : (
             <>
               {/* Officer Info Card */}
               <BlurView intensity={isDark ? 25 : 50} tint={isDark ? "dark" : "light"} style={[styles.profileCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
                 <View style={styles.avatarRow}>
-                  <View style={[styles.avatar, { backgroundColor: `${colors.primaryOrange}40`, borderColor: colors.primaryOrange }]}>
+                  <View style={[styles.avatar, { backgroundColor: `${colors.primary}40`, borderColor: colors.primary }]}>
                     <Text style={styles.avatarText}>{(user?.name || 'O')[0].toUpperCase()}</Text>
                   </View>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.userName, { color: colors.textPrimary }]}>{user?.name || 'Committee Officer'}</Text>
                     <Text style={[styles.userPhone, { color: colors.textSecondary }]}>📞 {user?.phone || 'Not set'}</Text>
-                    <Text style={[styles.commTag, { color: colors.gold }]}>🛕 Sri Rama Youth Committee</Text>
+                    <Text style={[styles.commTag, { color: colors.accent }]}>🛕 Sri Rama Youth Committee</Text>
                   </View>
-                  <View style={[styles.roleBadge, { backgroundColor: `${colors.primaryOrange}33`, borderColor: colors.primaryOrange }]}>
-                    <Text style={[styles.roleText, { color: colors.primaryOrange }]}>{user?.role || 'COMMITTEE'}</Text>
+                  <View style={[styles.roleBadge, { backgroundColor: `${colors.primary}33`, borderColor: colors.primary }]}>
+                    <Text style={[styles.roleText, { color: colors.primary }]}>{user?.role || 'COMMITTEE'}</Text>
                   </View>
                 </View>
               </BlurView>
@@ -238,89 +238,94 @@ export default function CommitteeProfileScreen() {
                 
                 <View style={{ flexDirection: 'row', gap: 12 }}>
                   <TouchableOpacity 
-                    style={[styles.themeOption, theme === 'dark' && [styles.themeOptionActive, { borderColor: colors.primaryOrange, backgroundColor: `${colors.primaryOrange}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
+                    style={[styles.themeOption, theme === 'dark' && [styles.themeOptionActive, { borderColor: colors.primary, backgroundColor: `${colors.primary}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
                     onPress={() => setTheme('dark')}
                     activeOpacity={0.8}
                   >
-                    <Ionicons name="moon" size={24} color={theme === 'dark' ? colors.primaryOrange : colors.textSecondary} />
-                    <Text style={[styles.themeOptionText, theme === 'dark' ? { color: colors.primaryOrange } : { color: colors.textSecondary }]}>Dark Mode</Text>
+                    <Ionicons name="moon" size={24} color={theme === 'dark' ? colors.primary : colors.textSecondary} />
+                    <Text style={[styles.themeOptionText, theme === 'dark' ? { color: colors.primary } : { color: colors.textSecondary }]}>Dark Mode</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity 
-                    style={[styles.themeOption, theme === 'light' && [styles.themeOptionActive, { borderColor: colors.primaryOrange, backgroundColor: `${colors.primaryOrange}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
+                    style={[styles.themeOption, theme === 'light' && [styles.themeOptionActive, { borderColor: colors.primary, backgroundColor: `${colors.primary}1A` }], { borderColor: colors.glassBorder, backgroundColor: colors.background }]} 
                     onPress={() => setTheme('light')}
                     activeOpacity={0.8}
                   >
-                    <Ionicons name="sunny" size={24} color={theme === 'light' ? colors.primaryOrange : colors.textSecondary} />
-                    <Text style={[styles.themeOptionText, theme === 'light' ? { color: colors.primaryOrange } : { color: colors.textSecondary }]}>Light Mode</Text>
+                    <Ionicons name="sunny" size={24} color={theme === 'light' ? colors.primary : colors.textSecondary} />
+                    <Text style={[styles.themeOptionText, theme === 'light' ? { color: colors.primary } : { color: colors.textSecondary }]}>Light Mode</Text>
                   </TouchableOpacity>
                 </View>
               </BlurView>
 
-              {/* QR Code Upload Card */}
-              <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-                <Text style={[styles.cardHeader, { color: colors.textPrimary }]}>Online Donation QR Code 📱</Text>
-                <Text style={[styles.subtitle, { color: colors.textSecondary, marginBottom: 16, fontSize: 13 }]}>
-                  Upload your PhonePe or Google Pay QR code. Users will scan this to make online donations.
-                </Text>
+              {/* QR Code Upload & UPI ID Cards — hidden on iOS (App Store payment guidelines) */}
+              {Platform.OS !== 'ios' && (
+                <>
+                  {/* QR Code Upload Card */}
+                  <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+                    <Text style={[styles.cardHeader, { color: colors.textPrimary }]}>Online Donation QR Code 📱</Text>
+                    <Text style={[styles.subtitle, { color: colors.textSecondary, marginBottom: 16, fontSize: 13 }]}>
+                      Upload your PhonePe or Google Pay QR code. Users will scan this to make online donations.
+                    </Text>
 
-                {user?.committeeMemberships?.[0]?.qrCodeS3Url ? (
-                  <View style={{ alignItems: 'center', marginBottom: 16 }}>
-                    <Image source={{ uri: user.committeeMemberships[0].qrCodeS3Url }} style={{ width: 200, height: 200, borderRadius: 12, backgroundColor: isDark ? '#FFF' : '#F8FAFC' }} resizeMode="contain" />
-                  </View>
-                ) : (
-                  <View style={{ alignItems: 'center', marginBottom: 16, padding: 20, borderWidth: 1, borderColor: colors.glassBorder, borderRadius: 12, borderStyle: 'dashed' }}>
-                    <Ionicons name="qr-code-outline" size={40} color={colors.textMuted} />
-                    <Text style={{ color: colors.textMuted, marginTop: 8 }}>No QR Code uploaded</Text>
-                  </View>
-                )}
-
-                <TouchableOpacity style={styles.pwBtn} onPress={handleUploadQR} disabled={uploadingQR} activeOpacity={0.85}>
-                  <LinearGradient colors={GRADIENTS.festival} style={styles.pwGradient}>
-                    {uploadingQR ? (
-                      <ActivityIndicator color="#FFF" />
+                    {user?.committeeMemberships?.[0]?.qrCodeS3Url ? (
+                      <View style={{ alignItems: 'center', marginBottom: 16 }}>
+                        <Image source={{ uri: user.committeeMemberships[0].qrCodeS3Url }} style={{ width: 200, height: 200, borderRadius: 12, backgroundColor: isDark ? '#FFF' : '#F8FAFC' }} resizeMode="contain" />
+                      </View>
                     ) : (
-                      <>
-                        <Ionicons name="cloud-upload-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
-                        <Text style={[styles.pwText, { color: '#FFF' }]}>{user?.committeeMemberships?.[0]?.qrCodeS3Url ? 'Update QR Code' : 'Upload QR Code'}</Text>
-                      </>
+                      <View style={{ alignItems: 'center', marginBottom: 16, padding: 20, borderWidth: 1, borderColor: colors.glassBorder, borderRadius: 12, borderStyle: 'dashed' }}>
+                        <Ionicons name="qr-code-outline" size={40} color={colors.textMuted} />
+                        <Text style={{ color: colors.textMuted, marginTop: 8 }}>No QR Code uploaded</Text>
+                      </View>
                     )}
-                  </LinearGradient>
-                </TouchableOpacity>
-              </BlurView>
 
-              {/* UPI ID Card */}
-              <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-                <Text style={[styles.cardHeader, { color: colors.textPrimary }]}>Direct UPI App Payment 🔗</Text>
-                <Text style={[styles.subtitle, { color: colors.textSecondary, marginBottom: 16, fontSize: 13 }]}>
-                  Configure your UPI ID so users can donate directly from their installed UPI apps (PhonePe, GPay).
-                </Text>
+                    <TouchableOpacity style={styles.pwBtn} onPress={handleUploadQR} disabled={uploadingQR} activeOpacity={0.85}>
+                      <LinearGradient colors={GRADIENTS.primary} style={styles.pwGradient}>
+                        {uploadingQR ? (
+                          <ActivityIndicator color="#FFF" />
+                        ) : (
+                          <>
+                            <Ionicons name="cloud-upload-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
+                            <Text style={[styles.pwText, { color: '#FFF' }]}>{user?.committeeMemberships?.[0]?.qrCodeS3Url ? 'Update QR Code' : 'Upload QR Code'}</Text>
+                          </>
+                        )}
+                      </LinearGradient>
+                    </TouchableOpacity>
+                  </BlurView>
 
-                <View style={styles.group}>
-                  <Text style={[styles.label, { color: colors.textSecondary }]}>Committee UPI ID</Text>
-                  <TextInput
-                    value={upiId}
-                    onChangeText={setUpiId}
-                    placeholder="e.g. sriramayouth@ybl"
-                    placeholderTextColor={colors.textMuted}
-                    style={[styles.input, { backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.4)', color: colors.textPrimary, borderColor: colors.glassBorder }]}
-                    autoCapitalize="none"
-                  />
-                </View>
+                  {/* UPI ID Card */}
+                  <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+                    <Text style={[styles.cardHeader, { color: colors.textPrimary }]}>Direct UPI App Payment 🔗</Text>
+                    <Text style={[styles.subtitle, { color: colors.textSecondary, marginBottom: 16, fontSize: 13 }]}>
+                      Configure your UPI ID so users can donate directly from their installed UPI apps (PhonePe, GPay).
+                    </Text>
 
-                <TouchableOpacity style={styles.pwBtn} onPress={handleUpdateUpiId} disabled={updatingUpi} activeOpacity={0.85}>
-                  <LinearGradient colors={GRADIENTS.festival} style={styles.pwGradient}>
-                    {updatingUpi ? (
-                      <ActivityIndicator color="#FFF" />
-                    ) : (
-                      <>
-                        <Ionicons name="link-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
-                        <Text style={[styles.pwText, { color: '#FFF' }]}>Update UPI ID</Text>
-                      </>
-                    )}
-                  </LinearGradient>
-                </TouchableOpacity>
-              </BlurView>
+                    <View style={styles.group}>
+                      <Text style={[styles.label, { color: colors.textSecondary }]}>Committee UPI ID</Text>
+                      <TextInput
+                        value={upiId}
+                        onChangeText={setUpiId}
+                        placeholder="e.g. sriramayouth@ybl"
+                        placeholderTextColor={colors.textMuted}
+                        style={[styles.input, { backgroundColor: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.4)', color: colors.textPrimary, borderColor: colors.glassBorder }]}
+                        autoCapitalize="none"
+                      />
+                    </View>
+
+                    <TouchableOpacity style={styles.pwBtn} onPress={handleUpdateUpiId} disabled={updatingUpi} activeOpacity={0.85}>
+                      <LinearGradient colors={GRADIENTS.primary} style={styles.pwGradient}>
+                        {updatingUpi ? (
+                          <ActivityIndicator color="#FFF" />
+                        ) : (
+                          <>
+                            <Ionicons name="link-outline" size={18} color="#FFF" style={{ marginRight: 6 }} />
+                            <Text style={[styles.pwText, { color: '#FFF' }]}>Update UPI ID</Text>
+                          </>
+                        )}
+                      </LinearGradient>
+                    </TouchableOpacity>
+                  </BlurView>
+                </>
+              )}
 
               {/* Change Password Card */}
               <BlurView intensity={isDark ? 20 : 40} tint={isDark ? "dark" : "light"} style={[styles.glassCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
@@ -360,7 +365,7 @@ export default function CommitteeProfileScreen() {
                 </View>
 
                 <TouchableOpacity style={styles.pwBtn} onPress={handleChangePassword} disabled={updatingPw} activeOpacity={0.85}>
-                  <LinearGradient colors={GRADIENTS.festival} style={styles.pwGradient}>
+                  <LinearGradient colors={GRADIENTS.primary} style={styles.pwGradient}>
                     {updatingPw ? (
                       <ActivityIndicator color="#FFF" />
                     ) : (
@@ -391,19 +396,19 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 20 },
   backBtn: { width: 40, height: 40, borderRadius: 20, justifyContent: 'center', alignItems: 'center', marginRight: 12, borderWidth: 1 },
-  title: { fontSize: 18, fontWeight: '800' },
+  title: { fontSize: 18, fontWeight: '600' },
   subtitle: { fontSize: 11, marginTop: 2 },
   profileCard: { borderRadius: 20, padding: 18, borderWidth: 1, marginBottom: 20 },
   avatarRow: { flexDirection: 'row', alignItems: 'center' },
   avatar: { width: 48, height: 48, borderRadius: 24, justifyContent: 'center', alignItems: 'center', marginRight: 14, borderWidth: 1 },
-  avatarText: { fontSize: 20, fontWeight: '900' },
-  userName: { fontSize: 16, fontWeight: '800' },
+  avatarText: { fontSize: 20, fontWeight: '700' },
+  userName: { fontSize: 16, fontWeight: '600' },
   userPhone: { fontSize: 12, marginTop: 2 },
   commTag: { fontSize: 11, marginTop: 2, fontWeight: '700' },
   roleBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, borderWidth: 1 },
-  roleText: { fontSize: 10, fontWeight: '800' },
+  roleText: { fontSize: 10, fontWeight: '600' },
   glassCard: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 24 },
-  cardHeader: { fontSize: 15, fontWeight: '800', marginBottom: 16 },
+  cardHeader: { fontSize: 15, fontWeight: '600', marginBottom: 16 },
   group: { marginBottom: 14 },
   label: { fontSize: 11, fontWeight: '700', marginBottom: 6 },
   input: { borderRadius: 12, padding: 14, borderWidth: 1 },
@@ -426,9 +431,9 @@ const styles = StyleSheet.create({
   },
   pwBtn: { marginTop: 8, borderRadius: 14, overflow: 'hidden' },
   pwGradient: { paddingVertical: 14, flexDirection: 'row', justifyContent: 'center', alignItems: 'center' },
-  pwText: { fontWeight: '800', fontSize: 14 },
+  pwText: { fontWeight: '600', fontSize: 14 },
   logoutBtn: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', paddingVertical: 16, borderRadius: 14, borderWidth: 1 },
-  logoutText: { fontWeight: '800', fontSize: 14 },
+  logoutText: { fontWeight: '600', fontSize: 14 },
   themeOption: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 16, borderRadius: 12, borderWidth: 1 },
   themeOptionActive: { borderWidth: 1 },
   themeOptionText: { fontSize: 12, fontWeight: '700', marginTop: 8 },
